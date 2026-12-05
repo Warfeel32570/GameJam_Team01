@@ -26,11 +26,13 @@ public class Bag : MonoBehaviour
     {
         if (_foods.Count >= _size)
         {
+            SoundManager.PlayBagFull();
             OnFull?.Invoke();
             return false;
         }
 
         _foods.Add(food);
+        SoundManager.PlayPickup();
         Debug.Log("[Bag] " + food.FoodName + " added, " + _foods.Count + "/" + _size);
 
         OnChanged?.Invoke();
@@ -52,6 +54,7 @@ public class Bag : MonoBehaviour
         var food = _foods[index];
         _foods.RemoveAt(index);
         _hunger.Eat(food.FillValue);
+        SoundManager.PlayEat();
         Debug.Log("[Bag] ate " + food.FoodName + ", fills " + food.FillValue);
 
         OnEaten?.Invoke(food, index);
