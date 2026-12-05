@@ -187,8 +187,6 @@ MonoBehaviour:
   m_Script: {fileID: 11500000, guid: 52fb80746d5e46841ad9723cc0b29207, type: 3}
   m_Name: 
   m_EditorClassIdentifier: Assembly-CSharp::HeroCamera
-  target: {fileID: 0}
-  bounds: {fileID: 0}
 --- !u!1 &6434435131564602653
 GameObject:
   m_ObjectHideFlags: 0
@@ -260,7 +258,7 @@ Camera:
   far clip plane: 1000
   field of view: 40
   orthographic: 1
-  orthographic size: 4.515625
+  orthographic size: 4.46875
   m_Depth: -1
   m_CullingMask:
     serializedVersion: 2
