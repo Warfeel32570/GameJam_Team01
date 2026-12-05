@@ -38,6 +38,7 @@ public class InventoryPanel : MonoBehaviour
     private bool _isOpen;
     private Color _slotColor;
     private Coroutine _messageRoutine;
+    private DialogueBox dialogueBox;
 
     private void Awake()
     {
@@ -62,13 +63,15 @@ public class InventoryPanel : MonoBehaviour
 
     private void Start()
     {
+        dialogueBox = FindFirstObjectByType<DialogueBox>();
         _fullMessage.SetActive(false);
         Redraw();
     }
 
     private void Update()
     {
-        if (Input.GetKeyDown(KeyCode.I)) _isOpen = !_isOpen;
+        if (Input.GetKeyDown(KeyCode.I) && (_isOpen || dialogueBox == null || !dialogueBox.IsActive))
+            _isOpen = !_isOpen;
 
         var targetY = _isOpen ? _openY : _closedY;
         var position = _rect.anchoredPosition;

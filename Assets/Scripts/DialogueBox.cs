@@ -29,9 +29,11 @@ public class DialogueBox : MonoBehaviour
     private int lineIndex;
     private int characterCount;
     private int openedFrame;
+    private int closedFrame = -1;
     private float visibleCharacters;
 
     public bool IsActive => lines != null;
+    public bool ClosedThisFrame => closedFrame == Time.frameCount;
 
     private void Awake()
     {
@@ -41,7 +43,7 @@ public class DialogueBox : MonoBehaviour
 
     public void StartDialogue(DialogueLine[] dialogue)
     {
-        if (!isActiveAndEnabled || IsActive || dialogue == null || dialogue.Length == 0)
+        if (!isActiveAndEnabled || IsActive || ClosedThisFrame || Time.timeScale == 0f || dialogue == null || dialogue.Length == 0)
             return;
 
         lines = dialogue;
@@ -53,7 +55,7 @@ public class DialogueBox : MonoBehaviour
 
     private void Update()
     {
-        if (!IsActive)
+        if (!IsActive || Time.timeScale == 0f)
             return;
 
         if (Time.frameCount != openedFrame && interact.WasPressedThisFrame())
@@ -77,7 +79,7 @@ public class DialogueBox : MonoBehaviour
 
         if (visibleCharacters < characterCount)
         {
-            visibleCharacters = Mathf.Min(characterCount, visibleCharacters + Time.unscaledDeltaTime * charactersPerSecond);
+            visibleCharacters = Mathf.Min(characterCount, visibleCharacters + Time.deltaTime * charactersPerSecond);
             dialogueText.maxVisibleCharacters = (int)visibleCharacters;
         }
     }
@@ -102,6 +104,9 @@ public class DialogueBox : MonoBehaviour
 
     private void CloseDialogue()
     {
+        if (IsActive)
+            closedFrame = Time.frameCount;
+
         lines = null;
         panel.SetActive(false);
     }

@@ -17,6 +17,9 @@ public class PlayerMovement : MonoBehaviour
 
     void Start()
     {
+        if (dialogueBox == null)
+            dialogueBox = FindFirstObjectByType<DialogueBox>();
+
         rb = GetComponent<Rigidbody2D>();
         hungerBar = GetComponent<HungerBar>();
         rb.gravityScale = 0;

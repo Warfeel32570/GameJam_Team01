@@ -535,11 +535,7 @@ PrefabInstance:
   m_Modification:
     serializedVersion: 3
     m_TransformParent: {fileID: 0}
-    m_Modifications:
-    - target: {fileID: 7643039654258098597, guid: bffa9ff66c6fda24aa523f14c578ee4a, type: 3}
-      propertyPath: dialogueBox
-      value:
-      objectReference: {fileID: 1143111243}
+    m_Modifications: []
     m_RemovedComponents: []
     m_RemovedGameObjects: []
     m_AddedGameObjects: []
