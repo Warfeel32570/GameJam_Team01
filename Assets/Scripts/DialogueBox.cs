@@ -2,6 +2,7 @@ using System;
 using TMPro;
 using UnityEngine;
 using UnityEngine.InputSystem;
+using UnityEngine.SceneManagement;
 using UnityEngine.UI;
 
 [Serializable]
@@ -18,6 +19,8 @@ public class DialogueLine
 
 public class DialogueBox : MonoBehaviour
 {
+    private const int ChoicesPerPage = 6;
+
     [SerializeField] private GameObject panel;
     [SerializeField] private Image portrait;
     [SerializeField] private TMP_Text speakerName;
@@ -31,26 +34,79 @@ public class DialogueBox : MonoBehaviour
     private int openedFrame;
     private int closedFrame = -1;
     private float visibleCharacters;
+    private DialogueChoice[] choices;
+    private RectTransform choiceList;
+    private TMP_Text[] choiceLabels;
+    private int selectedChoice;
+    private bool standaloneChoices;
+    private RectTransform panelRect;
+    private Vector2 panelSize;
+    private Vector2 panelPosition;
+    private Vector2 portraitPosition;
 
-    public bool IsActive => lines != null;
+    public bool IsActive => lines != null || choices != null;
     public bool ClosedThisFrame => closedFrame == Time.frameCount;
 
     private void Awake()
     {
         interact = InputSystem.actions.FindAction("Player/Interact", true);
+        panelRect = (RectTransform)panel.transform;
+        panelSize = panelRect.sizeDelta;
+        panelPosition = panelRect.anchoredPosition;
+        portraitPosition = portrait.rectTransform.anchoredPosition;
         panel.SetActive(false);
     }
 
     public void StartDialogue(DialogueLine[] dialogue)
     {
-        if (!isActiveAndEnabled || IsActive || ClosedThisFrame || Time.timeScale == 0f || dialogue == null || dialogue.Length == 0)
+        StartDialogue(dialogue, null);
+    }
+
+    public void StartDialogue(DialogueLine[] dialogue, DialogueChoice[] options)
+    {
+        if (!CanStart() || dialogue == null || dialogue.Length == 0)
             return;
 
+        choices = GetChoices(options);
+        OpenDialogue(dialogue);
+    }
+
+    public void StartStandaloneChoices(DialogueChoice[] options)
+    {
+        if (!CanStart())
+            return;
+
+        choices = GetChoices(options);
+        if (choices == null)
+            return;
+
+        standaloneChoices = true;
+        openedFrame = Time.frameCount;
+        ShowChoices();
+    }
+
+    private bool CanStart()
+    {
+        return isActiveAndEnabled && !IsActive && !ClosedThisFrame && Time.timeScale != 0f;
+    }
+
+    private static DialogueChoice[] GetChoices(DialogueChoice[] options)
+    {
+        if (options == null)
+            return null;
+
+        DialogueChoice[] available = Array.FindAll(options, option => option != null && !string.IsNullOrWhiteSpace(option.Text));
+        return available.Length == 0 ? null : available;
+    }
+
+    private void OpenDialogue(DialogueLine[] dialogue)
+    {
         lines = dialogue;
         lineIndex = 0;
         openedFrame = Time.frameCount;
         panel.SetActive(true);
         ShowLine();
+        ShowChoicesIfReady();
     }
 
     private void Update()
@@ -58,16 +114,25 @@ public class DialogueBox : MonoBehaviour
         if (!IsActive || Time.timeScale == 0f)
             return;
 
+        if (choiceList != null)
+        {
+            if (Time.frameCount != openedFrame)
+                UpdateChoices();
+            return;
+        }
+
         if (Time.frameCount != openedFrame && interact.WasPressedThisFrame())
         {
             if (dialogueText.maxVisibleCharacters < characterCount)
             {
                 dialogueText.maxVisibleCharacters = characterCount;
                 visibleCharacters = characterCount;
+                ShowChoicesIfReady();
             }
             else if (++lineIndex < lines.Length)
             {
                 ShowLine();
+                ShowChoicesIfReady();
             }
             else
             {
@@ -81,6 +146,7 @@ public class DialogueBox : MonoBehaviour
         {
             visibleCharacters = Mathf.Min(characterCount, visibleCharacters + Time.deltaTime * charactersPerSecond);
             dialogueText.maxVisibleCharacters = (int)visibleCharacters;
+            ShowChoicesIfReady();
         }
     }
 
@@ -97,6 +163,158 @@ public class DialogueBox : MonoBehaviour
         visibleCharacters = 0f;
     }
 
+    private void ShowChoicesIfReady()
+    {
+        if (choices != null && lineIndex == lines.Length - 1 && dialogueText.maxVisibleCharacters >= characterCount)
+            ShowChoices();
+    }
+
+    private void ShowChoices()
+    {
+        choiceList = new GameObject("Choices", typeof(RectTransform)).GetComponent<RectTransform>();
+        choiceList.SetParent(standaloneChoices ? transform : panelRect, false);
+        choiceList.anchorMin = Vector2.zero;
+        choiceList.anchorMax = Vector2.one;
+        choiceList.offsetMin = Vector2.zero;
+        choiceList.offsetMax = Vector2.zero;
+        int count = Mathf.Min(choices.Length, ChoicesPerPage);
+        choiceLabels = new TMP_Text[count];
+        selectedChoice = 0;
+        openedFrame = Time.frameCount;
+
+        if (!standaloneChoices)
+        {
+            float extraHeight = 22f * count;
+            panelRect.sizeDelta = panelSize + Vector2.up * extraHeight;
+            panelRect.anchoredPosition = panelPosition + Vector2.up * (extraHeight / 2f);
+            portrait.rectTransform.anchoredPosition = portraitPosition + Vector2.up * extraHeight;
+        }
+
+        for (int i = 0; i < count; i++)
+            choiceLabels[i] = CreateChoiceLabel(i, count);
+
+        RefreshChoices();
+    }
+
+    private TMP_Text CreateChoiceLabel(int index, int count)
+    {
+        var background = new GameObject("Option", typeof(RectTransform), typeof(Image)).GetComponent<Image>();
+        RectTransform row = background.rectTransform;
+        row.SetParent(choiceList, false);
+        background.raycastTarget = false;
+
+        if (standaloneChoices)
+        {
+            float left = index % 2 == 0 ? 0.10f : 0.53f;
+            float top = 21f * Mathf.CeilToInt(count / 2f) - 42f * (index / 2);
+            row.anchorMin = new Vector2(left, 0.5f);
+            row.anchorMax = new Vector2(left + 0.37f, 0.5f);
+            row.offsetMin = new Vector2(0, top - 36f);
+            row.offsetMax = new Vector2(0, top);
+        }
+        else
+        {
+            float bottom = 8f + 22f * (count - index - 1);
+            row.anchorMin = new Vector2(0, 0);
+            row.anchorMax = new Vector2(1, 0);
+            row.offsetMin = new Vector2(102f, bottom);
+            row.offsetMax = new Vector2(-12f, bottom + 20f);
+        }
+
+        var label = new GameObject("Label", typeof(RectTransform), typeof(TextMeshProUGUI)).GetComponent<TextMeshProUGUI>();
+        label.rectTransform.SetParent(row, false);
+        label.rectTransform.anchorMin = Vector2.zero;
+        label.rectTransform.anchorMax = Vector2.one;
+        label.rectTransform.offsetMin = new Vector2(8f, 0);
+        label.rectTransform.offsetMax = new Vector2(-8f, 0);
+        label.font = dialogueText.font;
+        label.fontSharedMaterial = dialogueText.fontSharedMaterial;
+        label.fontSize = 14f;
+        label.enableAutoSizing = true;
+        label.fontSizeMin = 10f;
+        label.fontSizeMax = 14f;
+        label.alignment = standaloneChoices ? TextAlignmentOptions.Center : TextAlignmentOptions.MidlineLeft;
+        label.overflowMode = TextOverflowModes.Ellipsis;
+        label.richText = false;
+        label.raycastTarget = false;
+        return label;
+    }
+
+    private void RefreshChoices()
+    {
+        int first = selectedChoice / ChoicesPerPage * ChoicesPerPage;
+        for (int i = 0; i < choiceLabels.Length; i++)
+        {
+            int index = first + i;
+            TMP_Text label = choiceLabels[i];
+            Image background = label.transform.parent.GetComponent<Image>();
+            background.gameObject.SetActive(index < choices.Length);
+            if (index >= choices.Length)
+                continue;
+
+            bool selected = index == selectedChoice;
+            label.text = selected ? "> " + choices[index].Text : choices[index].Text;
+            background.color = selected ? new Color(0.23f, 0.34f, 0.52f) : new Color(0.09f, 0.12f, 0.18f);
+        }
+    }
+
+    private void UpdateChoices()
+    {
+        Keyboard keyboard = Keyboard.current;
+        if (keyboard != null)
+        {
+            bool previous = keyboard.wKey.wasPressedThisFrame || keyboard.upArrowKey.wasPressedThisFrame ||
+                (standaloneChoices && (keyboard.aKey.wasPressedThisFrame || keyboard.leftArrowKey.wasPressedThisFrame));
+            bool next = keyboard.sKey.wasPressedThisFrame || keyboard.downArrowKey.wasPressedThisFrame ||
+                (standaloneChoices && (keyboard.dKey.wasPressedThisFrame || keyboard.rightArrowKey.wasPressedThisFrame));
+            if (previous != next)
+            {
+                selectedChoice = (selectedChoice + (next ? 1 : -1) + choices.Length) % choices.Length;
+                RefreshChoices();
+            }
+        }
+
+        if (interact.WasPressedThisFrame())
+            ConfirmChoice();
+    }
+
+    private void ConfirmChoice()
+    {
+        DialogueChoice choice = choices[selectedChoice];
+        choice.ApplyRouteFlag();
+
+        if (!string.IsNullOrWhiteSpace(choice.SceneName) && Application.CanStreamedLevelBeLoaded(choice.SceneName))
+        {
+            CloseDialogue();
+            SceneManager.LoadScene(choice.SceneName);
+        }
+        else if (choice.FollowUp != null && choice.FollowUp.Length > 0)
+        {
+            HideChoices();
+            OpenDialogue(choice.FollowUp);
+        }
+        else
+        {
+            CloseDialogue();
+        }
+    }
+
+    private void HideChoices()
+    {
+        choices = null;
+        standaloneChoices = false;
+        if (choiceList == null)
+            return;
+
+        choiceList.gameObject.SetActive(false);
+        Destroy(choiceList.gameObject);
+        choiceList = null;
+        choiceLabels = null;
+        panelRect.sizeDelta = panelSize;
+        panelRect.anchoredPosition = panelPosition;
+        portrait.rectTransform.anchoredPosition = portraitPosition;
+    }
+
     private void OnDisable()
     {
         CloseDialogue();
@@ -108,6 +326,7 @@ public class DialogueBox : MonoBehaviour
             closedFrame = Time.frameCount;
 
         lines = null;
+        HideChoices();
         panel.SetActive(false);
     }
 }
