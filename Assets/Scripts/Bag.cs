@@ -9,12 +9,18 @@ public class Bag : MonoBehaviour
     [SerializeField] private int _size = 6;
 
     private List<Food> _foods = new List<Food>();
+    private HungerBar _hunger;
 
     public event Action OnChanged;
     public event Action OnFull;
     public event Action<Food, int> OnEaten;
 
     public List<Food> Foods => _foods;
+
+    private void Awake()
+    {
+        _hunger = GetComponent<HungerBar>();
+    }
 
     public bool TryAdd(Food food)
     {
@@ -45,6 +51,7 @@ public class Bag : MonoBehaviour
 
         var food = _foods[index];
         _foods.RemoveAt(index);
+        _hunger.Eat(food.FillValue);
         Debug.Log("[Bag] ate " + food.FoodName + ", fills " + food.FillValue);
 
         OnEaten?.Invoke(food, index);
