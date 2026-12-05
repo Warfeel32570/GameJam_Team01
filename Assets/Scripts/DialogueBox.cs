@@ -26,6 +26,9 @@ public class DialogueBox : MonoBehaviour
     [SerializeField] private TMP_Text speakerName;
     [SerializeField] private TMP_Text dialogueText;
     [SerializeField, Min(1f)] private float charactersPerSecond = 35f;
+    [SerializeField] private Image choiceTemplate;
+    [SerializeField] private Color choiceColor = new Color(0.09f, 0.12f, 0.18f);
+    [SerializeField] private Color selectedChoiceColor = new Color(0.23f, 0.34f, 0.52f);
 
     private InputAction interact;
     private DialogueLine[] lines;
@@ -198,10 +201,9 @@ public class DialogueBox : MonoBehaviour
 
     private TMP_Text CreateChoiceLabel(int index, int count)
     {
-        var background = new GameObject("Option", typeof(RectTransform), typeof(Image)).GetComponent<Image>();
+        Image background = Instantiate(choiceTemplate, choiceList);
+        background.gameObject.SetActive(true);
         RectTransform row = background.rectTransform;
-        row.SetParent(choiceList, false);
-        background.raycastTarget = false;
 
         if (standaloneChoices)
         {
@@ -221,22 +223,11 @@ public class DialogueBox : MonoBehaviour
             row.offsetMax = new Vector2(-12f, bottom + 20f);
         }
 
-        var label = new GameObject("Label", typeof(RectTransform), typeof(TextMeshProUGUI)).GetComponent<TextMeshProUGUI>();
-        label.rectTransform.SetParent(row, false);
-        label.rectTransform.anchorMin = Vector2.zero;
-        label.rectTransform.anchorMax = Vector2.one;
-        label.rectTransform.offsetMin = new Vector2(8f, 0);
-        label.rectTransform.offsetMax = new Vector2(-8f, 0);
-        label.font = dialogueText.font;
-        label.fontSharedMaterial = dialogueText.fontSharedMaterial;
-        label.fontSize = 14f;
-        label.enableAutoSizing = true;
-        label.fontSizeMin = 10f;
-        label.fontSizeMax = 14f;
+        int slot = index;
+        background.GetComponent<Button>().onClick.AddListener(() => ClickChoice(slot));
+
+        TMP_Text label = background.GetComponentInChildren<TMP_Text>(true);
         label.alignment = standaloneChoices ? TextAlignmentOptions.Center : TextAlignmentOptions.MidlineLeft;
-        label.overflowMode = TextOverflowModes.Ellipsis;
-        label.richText = false;
-        label.raycastTarget = false;
         return label;
     }
 
@@ -254,7 +245,7 @@ public class DialogueBox : MonoBehaviour
 
             bool selected = index == selectedChoice;
             label.text = selected ? "> " + choices[index].Text : choices[index].Text;
-            background.color = selected ? new Color(0.23f, 0.34f, 0.52f) : new Color(0.09f, 0.12f, 0.18f);
+            background.color = selected ? selectedChoiceColor : choiceColor;
         }
     }
 
@@ -278,14 +269,37 @@ public class DialogueBox : MonoBehaviour
             ConfirmChoice();
     }
 
+    private void ClickChoice(int slot)
+    {
+        if (Time.frameCount == openedFrame || Time.timeScale == 0f || choiceList == null || choices == null ||
+            slot < 0 || slot >= choiceLabels.Length)
+            return;
+
+        int index = selectedChoice / ChoicesPerPage * ChoicesPerPage + slot;
+        if (index >= choices.Length)
+            return;
+
+        selectedChoice = index;
+        ConfirmChoice();
+    }
+
     private void ConfirmChoice()
     {
         DialogueChoice choice = choices[selectedChoice];
         choice.ApplyRouteFlag();
 
-        if (!string.IsNullOrWhiteSpace(choice.SceneName) && Application.CanStreamedLevelBeLoaded(choice.SceneName))
+        bool hasScene = !string.IsNullOrWhiteSpace(choice.SceneName);
+        if (hasScene && !Application.CanStreamedLevelBeLoaded(choice.SceneName))
+        {
+            Debug.LogWarning("Scene is not in Build Settings: " + choice.SceneName);
+            hasScene = false;
+        }
+
+        if (hasScene)
         {
             CloseDialogue();
+            if (GameManager.instance != null)
+                GameManager.instance.SaveGame(choice.SceneName);
             SceneManager.LoadScene(choice.SceneName);
         }
         else if (choice.FollowUp != null && choice.FollowUp.Length > 0)
