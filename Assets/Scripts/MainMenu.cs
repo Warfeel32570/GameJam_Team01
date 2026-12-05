@@ -32,16 +32,13 @@ public class MainMenu : MonoBehaviour
 
     public void StartGame()
     {
-        if (GameManager.instance != null) GameManager.instance.ClearSave();
-        else PlayerPrefs.DeleteAll();
-
+        GameManager.instance.ClearSave();
         SceneManager.LoadScene(firstScene);
     }
 
     public void ContinueGame()
     {
-        if (GameManager.instance != null) GameManager.instance.LoadGame();
-
+        GameManager.instance.LoadGame();
         string savedScene = PlayerPrefs.GetString("SavedScene");
         SceneManager.LoadScene(savedScene);
     }
