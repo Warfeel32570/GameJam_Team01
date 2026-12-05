@@ -3,9 +3,18 @@ using UnityEngine;
 public class PlayerInteraction : MonoBehaviour
 {
     private Interactable _current;
+    private DialogueBox dialogueBox;
+
+    private void Start()
+    {
+        dialogueBox = FindFirstObjectByType<DialogueBox>();
+    }
 
     private void Update()
     {
+        if (Time.timeScale == 0f || (dialogueBox != null && (dialogueBox.IsActive || dialogueBox.ClosedThisFrame)))
+            return;
+
         if (_current == null) return;
 
         if (Input.GetKeyDown(KeyCode.E)) _current.Interact();
