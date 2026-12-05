@@ -46,7 +46,12 @@ public class GameManager : MonoBehaviour
 
     public void ClearSave()
     {
-        PlayerPrefs.DeleteAll();
+        PlayerPrefs.DeleteKey("Shower");
+        PlayerPrefs.DeleteKey("Forest");
+        PlayerPrefs.DeleteKey("Naked");
+        PlayerPrefs.DeleteKey("Hunger");
+        PlayerPrefs.DeleteKey("Food");
+        PlayerPrefs.DeleteKey("SavedScene");
         tookShower = false;
         cameThroughForest = false;
         isNaked = false;
