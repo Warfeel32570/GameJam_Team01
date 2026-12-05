@@ -4,12 +4,16 @@ using UnityEngine.InputSystem;
 [RequireComponent(typeof(Rigidbody2D), typeof(HungerBar))]
 public class PlayerMovement : MonoBehaviour
 {
+    [SerializeField] private DialogueBox dialogueBox;
+
     private InputAction moveAction;
 
     [HideInInspector] public Vector2 moveInput;
 
     private Rigidbody2D rb;
     private HungerBar hungerBar;
+
+    private bool IsDialogueActive => dialogueBox != null && dialogueBox.IsActive;
 
     void Start()
     {
@@ -24,11 +28,11 @@ public class PlayerMovement : MonoBehaviour
 
     void Update()
     {
-        moveInput = moveAction.ReadValue<Vector2>();
+        moveInput = IsDialogueActive ? Vector2.zero : moveAction.ReadValue<Vector2>();
     }
 
     void FixedUpdate()
     {
-        rb.linearVelocity = moveInput.normalized * hungerBar.GetWalkSpeed();
+        rb.linearVelocity = IsDialogueActive ? Vector2.zero : moveInput.normalized * hungerBar.GetWalkSpeed();
     }
 }
