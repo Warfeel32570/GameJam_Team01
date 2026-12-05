@@ -17,6 +17,7 @@ public class PlayerMovement : MonoBehaviour
         hungerBar = GetComponent<HungerBar>();
         rb.gravityScale = 0;
         rb.freezeRotation = true;
+        rb.interpolation = RigidbodyInterpolation2D.Interpolate;
 
         moveAction = InputSystem.actions.FindAction("Move");
     }
