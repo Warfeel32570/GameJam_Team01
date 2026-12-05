@@ -14,6 +14,9 @@ GameObject:
   - component: {fileID: 7643039654258098597}
   - component: {fileID: 4808786836064741283}
   - component: {fileID: 6485721327744172451}
+  - component: {fileID: 5004766177146817950}
+  - component: {fileID: 4408828763992114475}
+  - component: {fileID: 22869021822470120}
   m_Layer: 0
   m_Name: Player
   m_TagString: Player
@@ -92,6 +95,7 @@ MonoBehaviour:
   m_Script: {fileID: 11500000, guid: c94513e194eb4e94c8e2f932fcc308f8, type: 3}
   m_Name: 
   m_EditorClassIdentifier: Assembly-CSharp::PlayerMovement
+  dialogueBox: {fileID: 0}
   moveInput: {x: 0, y: 0}
 --- !u!212 &4808786836064741283
 SpriteRenderer:
@@ -198,3 +202,42 @@ BoxCollider2D:
   m_AutoTiling: 0
   m_Size: {x: 0.16, y: 0.16}
   m_EdgeRadius: 0
+--- !u!114 &5004766177146817950
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 6990621553268415665}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: 1055942e417e5294e912f5cb2a2593ac, type: 3}
+  m_Name: 
+  m_EditorClassIdentifier: Assembly-CSharp::Bag
+  _size: 6
+--- !u!114 &4408828763992114475
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 6990621553268415665}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: 4fea5a55a05887a4089ace8a65371093, type: 3}
+  m_Name: 
+  m_EditorClassIdentifier: Assembly-CSharp::PlayerInteraction
+--- !u!114 &22869021822470120
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 6990621553268415665}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: 17c944068a4c40b1a907a9e10c668b64, type: 3}
+  m_Name: 
+  m_EditorClassIdentifier: Assembly-CSharp::Footsteps
+  _stepTime: 0.32
+  _minSpeed: 0.2
