@@ -11,17 +11,43 @@ public class Bag : MonoBehaviour
     private List<Food> _foods = new List<Food>();
 
     public event Action OnChanged;
+    public event Action OnFull;
+    public event Action<Food, int> OnEaten;
 
     public List<Food> Foods => _foods;
 
     public bool TryAdd(Food food)
     {
-        if (_foods.Count >= _size) return false;
+        if (_foods.Count >= _size)
+        {
+            OnFull?.Invoke();
+            return false;
+        }
 
         _foods.Add(food);
         Debug.Log("[Bag] " + food.FoodName + " added, " + _foods.Count + "/" + _size);
 
         OnChanged?.Invoke();
         return true;
+    }
+
+    private void Update()
+    {
+        for (var i = 0; i < _size; i++)
+        {
+            if (Input.GetKeyDown(KeyCode.Alpha1 + i)) Eat(i);
+        }
+    }
+
+    public void Eat(int index)
+    {
+        if (index >= _foods.Count) return;
+
+        var food = _foods[index];
+        _foods.RemoveAt(index);
+        Debug.Log("[Bag] ate " + food.FoodName + ", fills " + food.FillValue);
+
+        OnEaten?.Invoke(food, index);
+        OnChanged?.Invoke();
     }
 }
