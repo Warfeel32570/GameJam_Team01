@@ -630,6 +630,70 @@ Transform:
   m_Children: []
   m_Father: {fileID: 0}
   m_LocalEulerAnglesHint: {x: 0, y: 0, z: 0}
+--- !u!1001 &662961643
+PrefabInstance:
+  m_ObjectHideFlags: 0
+  serializedVersion: 2
+  m_Modification:
+    serializedVersion: 3
+    m_TransformParent: {fileID: 0}
+    m_Modifications:
+    - target: {fileID: 2823317431761968921, guid: c919a2a67a7bf494abbdd989ed95a21d, type: 3}
+      propertyPath: m_LocalPosition.x
+      value: -4.46
+      objectReference: {fileID: 0}
+    - target: {fileID: 2823317431761968921, guid: c919a2a67a7bf494abbdd989ed95a21d, type: 3}
+      propertyPath: m_LocalPosition.y
+      value: 1.12
+      objectReference: {fileID: 0}
+    - target: {fileID: 2823317431761968921, guid: c919a2a67a7bf494abbdd989ed95a21d, type: 3}
+      propertyPath: m_LocalPosition.z
+      value: 0
+      objectReference: {fileID: 0}
+    - target: {fileID: 2823317431761968921, guid: c919a2a67a7bf494abbdd989ed95a21d, type: 3}
+      propertyPath: m_LocalRotation.w
+      value: 1
+      objectReference: {fileID: 0}
+    - target: {fileID: 2823317431761968921, guid: c919a2a67a7bf494abbdd989ed95a21d, type: 3}
+      propertyPath: m_LocalRotation.x
+      value: 0
+      objectReference: {fileID: 0}
+    - target: {fileID: 2823317431761968921, guid: c919a2a67a7bf494abbdd989ed95a21d, type: 3}
+      propertyPath: m_LocalRotation.y
+      value: 0
+      objectReference: {fileID: 0}
+    - target: {fileID: 2823317431761968921, guid: c919a2a67a7bf494abbdd989ed95a21d, type: 3}
+      propertyPath: m_LocalRotation.z
+      value: 0
+      objectReference: {fileID: 0}
+    - target: {fileID: 2823317431761968921, guid: c919a2a67a7bf494abbdd989ed95a21d, type: 3}
+      propertyPath: m_LocalEulerAnglesHint.x
+      value: 0
+      objectReference: {fileID: 0}
+    - target: {fileID: 2823317431761968921, guid: c919a2a67a7bf494abbdd989ed95a21d, type: 3}
+      propertyPath: m_LocalEulerAnglesHint.y
+      value: 0
+      objectReference: {fileID: 0}
+    - target: {fileID: 2823317431761968921, guid: c919a2a67a7bf494abbdd989ed95a21d, type: 3}
+      propertyPath: m_LocalEulerAnglesHint.z
+      value: 0
+      objectReference: {fileID: 0}
+    - target: {fileID: 6016025263182782436, guid: c919a2a67a7bf494abbdd989ed95a21d, type: 3}
+      propertyPath: _food
+      value: 
+      objectReference: {fileID: 11400000, guid: 3ea65458b9cfe7544a19f6bb94bdd105, type: 2}
+    - target: {fileID: 8061921800424672283, guid: c919a2a67a7bf494abbdd989ed95a21d, type: 3}
+      propertyPath: m_Name
+      value: Onigiri
+      objectReference: {fileID: 0}
+    m_RemovedComponents: []
+    m_RemovedGameObjects: []
+    m_AddedGameObjects: []
+    m_AddedComponents:
+    - targetCorrespondingSourceObject: {fileID: 6565482827668835460, guid: c919a2a67a7bf494abbdd989ed95a21d, type: 3}
+      insertIndex: -1
+      addedObject: {fileID: 0}
+  m_SourcePrefab: {fileID: 100100000, guid: c919a2a67a7bf494abbdd989ed95a21d, type: 3}
 --- !u!1 &770873538
 GameObject:
   m_ObjectHideFlags: 0
@@ -728,6 +792,70 @@ MonoBehaviour:
   m_Name: 
   m_EditorClassIdentifier: Assembly-CSharp::FoodPickup
   _food: {fileID: 11400000, guid: 3ea65458b9cfe7544a19f6bb94bdd105, type: 2}
+--- !u!1001 &831634306
+PrefabInstance:
+  m_ObjectHideFlags: 0
+  serializedVersion: 2
+  m_Modification:
+    serializedVersion: 3
+    m_TransformParent: {fileID: 0}
+    m_Modifications:
+    - target: {fileID: 2823317431761968921, guid: c919a2a67a7bf494abbdd989ed95a21d, type: 3}
+      propertyPath: m_LocalPosition.x
+      value: 4.71
+      objectReference: {fileID: 0}
+    - target: {fileID: 2823317431761968921, guid: c919a2a67a7bf494abbdd989ed95a21d, type: 3}
+      propertyPath: m_LocalPosition.y
+      value: 1.36
+      objectReference: {fileID: 0}
+    - target: {fileID: 2823317431761968921, guid: c919a2a67a7bf494abbdd989ed95a21d, type: 3}
+      propertyPath: m_LocalPosition.z
+      value: 0
+      objectReference: {fileID: 0}
+    - target: {fileID: 2823317431761968921, guid: c919a2a67a7bf494abbdd989ed95a21d, type: 3}
+      propertyPath: m_LocalRotation.w
+      value: 1
+      objectReference: {fileID: 0}
+    - target: {fileID: 2823317431761968921, guid: c919a2a67a7bf494abbdd989ed95a21d, type: 3}
+      propertyPath: m_LocalRotation.x
+      value: 0
+      objectReference: {fileID: 0}
+    - target: {fileID: 2823317431761968921, guid: c919a2a67a7bf494abbdd989ed95a21d, type: 3}
+      propertyPath: m_LocalRotation.y
+      value: 0
+      objectReference: {fileID: 0}
+    - target: {fileID: 2823317431761968921, guid: c919a2a67a7bf494abbdd989ed95a21d, type: 3}
+      propertyPath: m_LocalRotation.z
+      value: 0
+      objectReference: {fileID: 0}
+    - target: {fileID: 2823317431761968921, guid: c919a2a67a7bf494abbdd989ed95a21d, type: 3}
+      propertyPath: m_LocalEulerAnglesHint.x
+      value: 0
+      objectReference: {fileID: 0}
+    - target: {fileID: 2823317431761968921, guid: c919a2a67a7bf494abbdd989ed95a21d, type: 3}
+      propertyPath: m_LocalEulerAnglesHint.y
+      value: 0
+      objectReference: {fileID: 0}
+    - target: {fileID: 2823317431761968921, guid: c919a2a67a7bf494abbdd989ed95a21d, type: 3}
+      propertyPath: m_LocalEulerAnglesHint.z
+      value: 0
+      objectReference: {fileID: 0}
+    - target: {fileID: 6016025263182782436, guid: c919a2a67a7bf494abbdd989ed95a21d, type: 3}
+      propertyPath: _food
+      value: 
+      objectReference: {fileID: 11400000, guid: 3ea65458b9cfe7544a19f6bb94bdd105, type: 2}
+    - target: {fileID: 8061921800424672283, guid: c919a2a67a7bf494abbdd989ed95a21d, type: 3}
+      propertyPath: m_Name
+      value: Onigiri
+      objectReference: {fileID: 0}
+    m_RemovedComponents: []
+    m_RemovedGameObjects: []
+    m_AddedGameObjects: []
+    m_AddedComponents:
+    - targetCorrespondingSourceObject: {fileID: 6565482827668835460, guid: c919a2a67a7bf494abbdd989ed95a21d, type: 3}
+      insertIndex: -1
+      addedObject: {fileID: 0}
+  m_SourcePrefab: {fileID: 100100000, guid: c919a2a67a7bf494abbdd989ed95a21d, type: 3}
 --- !u!1 &1007370707
 GameObject:
   m_ObjectHideFlags: 0
@@ -925,6 +1053,70 @@ MonoBehaviour:
   m_Name: 
   m_EditorClassIdentifier: Assembly-CSharp::Bag
   _size: 6
+--- !u!1001 &1112555508
+PrefabInstance:
+  m_ObjectHideFlags: 0
+  serializedVersion: 2
+  m_Modification:
+    serializedVersion: 3
+    m_TransformParent: {fileID: 0}
+    m_Modifications:
+    - target: {fileID: 2823317431761968921, guid: c919a2a67a7bf494abbdd989ed95a21d, type: 3}
+      propertyPath: m_LocalPosition.x
+      value: -3.07
+      objectReference: {fileID: 0}
+    - target: {fileID: 2823317431761968921, guid: c919a2a67a7bf494abbdd989ed95a21d, type: 3}
+      propertyPath: m_LocalPosition.y
+      value: 2.41
+      objectReference: {fileID: 0}
+    - target: {fileID: 2823317431761968921, guid: c919a2a67a7bf494abbdd989ed95a21d, type: 3}
+      propertyPath: m_LocalPosition.z
+      value: 0
+      objectReference: {fileID: 0}
+    - target: {fileID: 2823317431761968921, guid: c919a2a67a7bf494abbdd989ed95a21d, type: 3}
+      propertyPath: m_LocalRotation.w
+      value: 1
+      objectReference: {fileID: 0}
+    - target: {fileID: 2823317431761968921, guid: c919a2a67a7bf494abbdd989ed95a21d, type: 3}
+      propertyPath: m_LocalRotation.x
+      value: 0
+      objectReference: {fileID: 0}
+    - target: {fileID: 2823317431761968921, guid: c919a2a67a7bf494abbdd989ed95a21d, type: 3}
+      propertyPath: m_LocalRotation.y
+      value: 0
+      objectReference: {fileID: 0}
+    - target: {fileID: 2823317431761968921, guid: c919a2a67a7bf494abbdd989ed95a21d, type: 3}
+      propertyPath: m_LocalRotation.z
+      value: 0
+      objectReference: {fileID: 0}
+    - target: {fileID: 2823317431761968921, guid: c919a2a67a7bf494abbdd989ed95a21d, type: 3}
+      propertyPath: m_LocalEulerAnglesHint.x
+      value: 0
+      objectReference: {fileID: 0}
+    - target: {fileID: 2823317431761968921, guid: c919a2a67a7bf494abbdd989ed95a21d, type: 3}
+      propertyPath: m_LocalEulerAnglesHint.y
+      value: 0
+      objectReference: {fileID: 0}
+    - target: {fileID: 2823317431761968921, guid: c919a2a67a7bf494abbdd989ed95a21d, type: 3}
+      propertyPath: m_LocalEulerAnglesHint.z
+      value: 0
+      objectReference: {fileID: 0}
+    - target: {fileID: 6016025263182782436, guid: c919a2a67a7bf494abbdd989ed95a21d, type: 3}
+      propertyPath: _food
+      value: 
+      objectReference: {fileID: 11400000, guid: 3ea65458b9cfe7544a19f6bb94bdd105, type: 2}
+    - target: {fileID: 8061921800424672283, guid: c919a2a67a7bf494abbdd989ed95a21d, type: 3}
+      propertyPath: m_Name
+      value: Onigiri
+      objectReference: {fileID: 0}
+    m_RemovedComponents: []
+    m_RemovedGameObjects: []
+    m_AddedGameObjects: []
+    m_AddedComponents:
+    - targetCorrespondingSourceObject: {fileID: 6565482827668835460, guid: c919a2a67a7bf494abbdd989ed95a21d, type: 3}
+      insertIndex: -1
+      addedObject: {fileID: 0}
+  m_SourcePrefab: {fileID: 100100000, guid: c919a2a67a7bf494abbdd989ed95a21d, type: 3}
 --- !u!1001 &1376882262
 PrefabInstance:
   m_ObjectHideFlags: 0
@@ -940,6 +1132,70 @@ PrefabInstance:
     - target: {fileID: 2823317431761968921, guid: c919a2a67a7bf494abbdd989ed95a21d, type: 3}
       propertyPath: m_LocalPosition.y
       value: -1.27
+      objectReference: {fileID: 0}
+    - target: {fileID: 2823317431761968921, guid: c919a2a67a7bf494abbdd989ed95a21d, type: 3}
+      propertyPath: m_LocalPosition.z
+      value: 0
+      objectReference: {fileID: 0}
+    - target: {fileID: 2823317431761968921, guid: c919a2a67a7bf494abbdd989ed95a21d, type: 3}
+      propertyPath: m_LocalRotation.w
+      value: 1
+      objectReference: {fileID: 0}
+    - target: {fileID: 2823317431761968921, guid: c919a2a67a7bf494abbdd989ed95a21d, type: 3}
+      propertyPath: m_LocalRotation.x
+      value: 0
+      objectReference: {fileID: 0}
+    - target: {fileID: 2823317431761968921, guid: c919a2a67a7bf494abbdd989ed95a21d, type: 3}
+      propertyPath: m_LocalRotation.y
+      value: 0
+      objectReference: {fileID: 0}
+    - target: {fileID: 2823317431761968921, guid: c919a2a67a7bf494abbdd989ed95a21d, type: 3}
+      propertyPath: m_LocalRotation.z
+      value: 0
+      objectReference: {fileID: 0}
+    - target: {fileID: 2823317431761968921, guid: c919a2a67a7bf494abbdd989ed95a21d, type: 3}
+      propertyPath: m_LocalEulerAnglesHint.x
+      value: 0
+      objectReference: {fileID: 0}
+    - target: {fileID: 2823317431761968921, guid: c919a2a67a7bf494abbdd989ed95a21d, type: 3}
+      propertyPath: m_LocalEulerAnglesHint.y
+      value: 0
+      objectReference: {fileID: 0}
+    - target: {fileID: 2823317431761968921, guid: c919a2a67a7bf494abbdd989ed95a21d, type: 3}
+      propertyPath: m_LocalEulerAnglesHint.z
+      value: 0
+      objectReference: {fileID: 0}
+    - target: {fileID: 6016025263182782436, guid: c919a2a67a7bf494abbdd989ed95a21d, type: 3}
+      propertyPath: _food
+      value: 
+      objectReference: {fileID: 11400000, guid: 3ea65458b9cfe7544a19f6bb94bdd105, type: 2}
+    - target: {fileID: 8061921800424672283, guid: c919a2a67a7bf494abbdd989ed95a21d, type: 3}
+      propertyPath: m_Name
+      value: Onigiri
+      objectReference: {fileID: 0}
+    m_RemovedComponents: []
+    m_RemovedGameObjects: []
+    m_AddedGameObjects: []
+    m_AddedComponents:
+    - targetCorrespondingSourceObject: {fileID: 6565482827668835460, guid: c919a2a67a7bf494abbdd989ed95a21d, type: 3}
+      insertIndex: -1
+      addedObject: {fileID: 0}
+  m_SourcePrefab: {fileID: 100100000, guid: c919a2a67a7bf494abbdd989ed95a21d, type: 3}
+--- !u!1001 &1482761435
+PrefabInstance:
+  m_ObjectHideFlags: 0
+  serializedVersion: 2
+  m_Modification:
+    serializedVersion: 3
+    m_TransformParent: {fileID: 0}
+    m_Modifications:
+    - target: {fileID: 2823317431761968921, guid: c919a2a67a7bf494abbdd989ed95a21d, type: 3}
+      propertyPath: m_LocalPosition.x
+      value: 0.93
+      objectReference: {fileID: 0}
+    - target: {fileID: 2823317431761968921, guid: c919a2a67a7bf494abbdd989ed95a21d, type: 3}
+      propertyPath: m_LocalPosition.y
+      value: -2.18
       objectReference: {fileID: 0}
     - target: {fileID: 2823317431761968921, guid: c919a2a67a7bf494abbdd989ed95a21d, type: 3}
       propertyPath: m_LocalPosition.z
@@ -1097,3 +1353,7 @@ SceneRoots:
   - {fileID: 228616335}
   - {fileID: 1376882262}
   - {fileID: 1925811125}
+  - {fileID: 662961643}
+  - {fileID: 1112555508}
+  - {fileID: 1482761435}
+  - {fileID: 831634306}
