@@ -9,6 +9,7 @@ public class Bag : MonoBehaviour
     [SerializeField] private int _size = 6;
 
     private List<Food> _foods = new List<Food>();
+    private HungerBar _hunger;
 
     public event Action OnChanged;
     public event Action OnFull;
@@ -16,15 +17,22 @@ public class Bag : MonoBehaviour
 
     public List<Food> Foods => _foods;
 
+    private void Awake()
+    {
+        _hunger = GetComponent<HungerBar>();
+    }
+
     public bool TryAdd(Food food)
     {
         if (_foods.Count >= _size)
         {
+            SoundManager.PlayBagFull();
             OnFull?.Invoke();
             return false;
         }
 
         _foods.Add(food);
+        SoundManager.PlayPickup();
         Debug.Log("[Bag] " + food.FoodName + " added, " + _foods.Count + "/" + _size);
 
         OnChanged?.Invoke();
@@ -45,6 +53,8 @@ public class Bag : MonoBehaviour
 
         var food = _foods[index];
         _foods.RemoveAt(index);
+        _hunger.Eat(food.FillValue);
+        SoundManager.PlayEat();
         Debug.Log("[Bag] ate " + food.FoodName + ", fills " + food.FillValue);
 
         OnEaten?.Invoke(food, index);
