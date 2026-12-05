@@ -471,7 +471,7 @@ MonoBehaviour:
   m_Enabled: 1
   m_EditorHideFlags: 0
   m_Script: {fileID: 11500000, guid: e1674d3a12ca8f844bd0c373ea4d9feb, type: 3}
-  m_Name:
+  m_Name: 
   m_EditorClassIdentifier: Assembly-CSharp::DialogueBox
 --- !u!1 &1243185544
 GameObject:
@@ -500,7 +500,7 @@ MonoBehaviour:
   m_Enabled: 1
   m_EditorHideFlags: 0
   m_Script: {fileID: 11500000, guid: 99cac108cb3568f4a8267e3e5cd0c12a, type: 3}
-  m_Name:
+  m_Name: 
   m_EditorClassIdentifier: Assembly-CSharp::SandboxDialogueDemo
   dialogueBox: {fileID: 1143111243}
   lines:
@@ -513,6 +513,78 @@ MonoBehaviour:
   - speakerName: Hero
     portrait: {fileID: 7482667652216324306, guid: 731c9dad81945df4abc2766e219848b6, type: 3}
     text: Okay(
+  choiceLines:
+  - speakerName: NPC
+    portrait: {fileID: 7482667652216324306, guid: 731c9dad81945df4abc2766e219848b6, type: 3}
+    text: What next?
+  twoOptions:
+  - text: 'Continue '
+    routeFlag: 2
+    flagValue: 1
+    sceneName: 
+    followUp:
+    - speakerName: NPC
+      portrait: {fileID: 7482667652216324306, guid: 731c9dad81945df4abc2766e219848b6, type: 3}
+      text: I love my mom
+  - text: 'End '
+    routeFlag: 0
+    flagValue: 1
+    sceneName: 
+    followUp: []
+  threeOptions:
+  - text: 1 option
+    routeFlag: 2
+    flagValue: 1
+    sceneName: 
+    followUp: []
+  - text: 2 option
+    routeFlag: 2
+    flagValue: 0
+    sceneName: 
+    followUp: []
+  - text: 'Continue '
+    routeFlag: 0
+    flagValue: 1
+    sceneName: 
+    followUp:
+    - speakerName: NPC
+      portrait: {fileID: 7482667652216324306, guid: 731c9dad81945df4abc2766e219848b6, type: 3}
+      text: Wakanda forever
+  fourOptions:
+  - text: 'Continue '
+    routeFlag: 0
+    flagValue: 1
+    sceneName: 
+    followUp:
+    - speakerName: NPC
+      portrait: {fileID: 7482667652216324306, guid: 731c9dad81945df4abc2766e219848b6, type: 3}
+      text: 'Bla bla bla '
+  - text: 1 option
+    routeFlag: 2
+    flagValue: 1
+    sceneName: 
+    followUp: []
+  - text: 2 option
+    routeFlag: 2
+    flagValue: 0
+    sceneName: 
+    followUp: []
+  - text: 3 option and go home
+    routeFlag: 2
+    flagValue: 1
+    sceneName: Home
+    followUp: []
+  standaloneOptions:
+  - text: Continue
+    routeFlag: 0
+    flagValue: 1
+    sceneName: 
+    followUp: []
+  - text: Idk nie wymyslialam
+    routeFlag: 2
+    flagValue: 1
+    sceneName: 
+    followUp: []
 --- !u!4 &1243185546
 Transform:
   m_ObjectHideFlags: 0
@@ -541,6 +613,55 @@ PrefabInstance:
     m_AddedGameObjects: []
     m_AddedComponents: []
   m_SourcePrefab: {fileID: 100100000, guid: bffa9ff66c6fda24aa523f14c578ee4a, type: 3}
+--- !u!114 &1243185548
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 1243185549}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: 672aa87797b90df4e852135b3d03ccf1, type: 3}
+  m_Name: 
+  m_EditorClassIdentifier: Assembly-CSharp::GameManager
+  tookShower: 0
+  cameThroughForest: 0
+  isNaked: 0
+  hunger: 100
+  foodInBag: 0
+--- !u!1 &1243185549
+GameObject:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  serializedVersion: 6
+  m_Component:
+  - component: {fileID: 1243185550}
+  - component: {fileID: 1243185548}
+  m_Layer: 0
+  m_Name: GameManager
+  m_TagString: Untagged
+  m_Icon: {fileID: 0}
+  m_NavMeshLayer: 0
+  m_StaticEditorFlags: 0
+  m_IsActive: 1
+--- !u!4 &1243185550
+Transform:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 1243185549}
+  serializedVersion: 2
+  m_LocalRotation: {x: 0, y: 0, z: 0, w: 1}
+  m_LocalPosition: {x: 0, y: 0, z: 0}
+  m_LocalScale: {x: 1, y: 1, z: 1}
+  m_ConstrainProportionsScale: 0
+  m_Children: []
+  m_Father: {fileID: 0}
+  m_LocalEulerAnglesHint: {x: 0, y: 0, z: 0}
 --- !u!1660057539 &9223372036854775807
 SceneRoots:
   m_ObjectHideFlags: 0
@@ -550,3 +671,4 @@ SceneRoots:
   - {fileID: 1143111242}
   - {fileID: 1243185546}
   - {fileID: 1243185547}
+  - {fileID: 1243185550}
