@@ -205,7 +205,7 @@ MonoBehaviour:
   m_EditorClassIdentifier: Assembly-CSharp::NpcTalk
   _lines:
   - speakerName: Anhelina
-    portrait: {fileID: 0}
+    portrait: {fileID: 21300000, guid: 08b52118b8c02b54b83bbe94f3c9554f, type: 3}
     text: Zombies? I only see our colleagues. Tea?
 --- !u!1001 &3353074439320960288
 PrefabInstance:

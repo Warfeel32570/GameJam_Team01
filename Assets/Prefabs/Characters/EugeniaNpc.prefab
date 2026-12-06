@@ -205,7 +205,7 @@ MonoBehaviour:
   m_EditorClassIdentifier: Assembly-CSharp::NpcTalk
   _lines:
   - speakerName: Eugenia
-    portrait: {fileID: 0}
+    portrait: {fileID: 21300000, guid: 30d36b685840e7543a9a5fd3b7edd44f, type: 3}
     text: The bus is late too. Everyone is late today.
 --- !u!1001 &8742078746938451160
 PrefabInstance:

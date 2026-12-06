@@ -205,7 +205,7 @@ MonoBehaviour:
   m_EditorClassIdentifier: Assembly-CSharp::NpcTalk
   _lines:
   - speakerName: Daniil
-    portrait: {fileID: 0}
+    portrait: {fileID: 21300000, guid: f7a2e5483cbada14d926cd69ad140834, type: 3}
     text: You are late. Again. Sit down and work.
 --- !u!1001 &1305255189934587515
 PrefabInstance:
