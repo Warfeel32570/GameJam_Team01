@@ -37,6 +37,8 @@ public class CutscenePlayer : MonoBehaviour
     private bool fadingOut;
     private Action afterFade;
 
+    public bool IsPlaying => frameIndex >= 0;
+
     private void Awake()
     {
         interact = InputSystem.actions.FindAction("Player/Interact", true);
