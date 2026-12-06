@@ -80,7 +80,7 @@ MonoBehaviour:
   m_EditorClassIdentifier: Assembly-CSharp::HungerBar
   maxHunger: 100
   hunger: 100
-  drainPerSecond: 1
+  drainPerSecond: 0.55
   slowestSpeed: 1.5
   fastestSpeed: 4
 --- !u!114 &7643039654258098597
