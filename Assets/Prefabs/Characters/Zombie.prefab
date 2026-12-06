@@ -205,7 +205,7 @@ MonoBehaviour:
   m_EditorClassIdentifier: Assembly-CSharp::NpcTalk
   _lines:
   - speakerName: Worker
-    portrait: {fileID: 0}
+    portrait: {fileID: 5462193372699421929, guid: 82591bde5c9110c4389e96b27c62726c, type: 3}
     text: Uuurgh. Deadline.
 --- !u!1001 &2007450728049896232
 PrefabInstance:

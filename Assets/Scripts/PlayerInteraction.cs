@@ -33,7 +33,7 @@ public class PlayerInteraction : MonoBehaviour
     private void OnTriggerExit2D(Collider2D other)
     {
         var interactable = other.GetComponent<Interactable>();
-        if (interactable != _current) return;
+        if (_current == null || interactable != _current) return;
 
         _current.ShowPrompt(false);
         _current = null;

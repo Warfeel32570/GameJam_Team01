@@ -8,7 +8,8 @@ public class DialogueChoice
     {
         None,
         TookShower,
-        CameThroughForest
+        CameThroughForest,
+        CameThroughMirror
     }
 
     [SerializeField] private string text;
@@ -35,6 +36,9 @@ public class DialogueChoice
                 break;
             case RouteFlag.CameThroughForest:
                 game.cameThroughForest = flagValue;
+                break;
+            case RouteFlag.CameThroughMirror:
+                game.cameThroughMirror = flagValue;
                 break;
         }
     }
