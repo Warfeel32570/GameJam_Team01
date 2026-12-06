@@ -148,6 +148,8 @@ public class DialogueBox : MonoBehaviour
 
     private void Update()
     {
+        SoundManager.SetTalking(lines != null && Time.timeScale > 0f && dialogueText.maxVisibleCharacters < characterCount);
+
         if ((lines == null && choices == null) || Time.timeScale == 0f)
             return;
 
@@ -399,6 +401,8 @@ public class DialogueBox : MonoBehaviour
 
     private void OnDisable()
     {
+        SoundManager.SetTalking(false);
+
         if (cutscene != null)
             cutscene.Stop();
         else

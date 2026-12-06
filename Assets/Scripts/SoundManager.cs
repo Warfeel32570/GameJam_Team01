@@ -21,6 +21,8 @@ public class SoundManager : MonoBehaviour
     [SerializeField] private AudioSource _music;
     [Tooltip("Plays short sounds")]
     [SerializeField] private AudioSource _effects;
+    [Tooltip("Plays the talking sound while dialogue text types")]
+    [SerializeField] private AudioSource _voice;
 
     [Header("Music")]
     [Tooltip("Which music plays in which scene")]
@@ -35,7 +37,7 @@ public class SoundManager : MonoBehaviour
     [SerializeField] private AudioClip _eat;
     [Tooltip("bag has no free slot")]
     [SerializeField] private AudioClip _bagFull;
-    [Tooltip("one letter of dialogue text")]
+    [Tooltip("talking sound, the same for every character, loops while text types")]
     [SerializeField] private AudioClip _textBlip;
     [Tooltip("menu button is clicked")]
     [SerializeField] private AudioClip _button;
@@ -106,10 +108,20 @@ public class SoundManager : MonoBehaviour
         _instance._effects.PlayOneShot(_instance._bagFull);
     }
 
-    public static void PlayTextBlip()
+    public static void SetTalking(bool isTalking)
     {
         if (_instance == null) return;
-        _instance._effects.PlayOneShot(_instance._textBlip);
+        if (_instance._voice.isPlaying == isTalking) return;
+
+        if (!isTalking)
+        {
+            _instance._voice.Stop();
+            return;
+        }
+
+        _instance._voice.clip = _instance._textBlip;
+        _instance._voice.time = UnityEngine.Random.Range(0f, _instance._textBlip.length - 1f);
+        _instance._voice.Play();
     }
 
     public static void PlayButton()
