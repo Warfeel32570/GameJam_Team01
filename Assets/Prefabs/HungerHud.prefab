@@ -176,6 +176,11 @@ MonoBehaviour:
   m_EditorClassIdentifier: Assembly-CSharp::HungerHud
   _fill: {fileID: 2010049964202722062}
   _pixels: 76
+  _icon: {fileID: 4991640237147770033}
+  _lowLevel: 0.25
+  _blinkSpeed: 4
+  _shakeSpeed: 25
+  _shakeSize: 1.6666666
 --- !u!1 &8630507840542132966
 GameObject:
   m_ObjectHideFlags: 0
