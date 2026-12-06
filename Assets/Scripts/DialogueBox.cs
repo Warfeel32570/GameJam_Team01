@@ -46,9 +46,11 @@ public class DialogueBox : MonoBehaviour
     private Vector2 panelSize;
     private Vector2 panelPosition;
     private Vector2 portraitPosition;
+    private CutscenePlayer cutscene;
 
-    public bool IsActive => lines != null || choices != null;
+    public bool IsActive => lines != null || choices != null || cutscene != null;
     public bool ClosedThisFrame => closedFrame == Time.frameCount;
+    internal bool HasCutsceneChoices => cutscene != null && choiceList != null;
 
     private void Awake()
     {
@@ -79,13 +81,42 @@ public class DialogueBox : MonoBehaviour
         if (!CanStart())
             return;
 
+        ShowStandaloneChoices(options);
+    }
+
+    internal bool TryBeginCutscene(CutscenePlayer player)
+    {
+        if (!CanStart())
+            return false;
+
+        cutscene = player;
+        return true;
+    }
+
+    internal bool TryShowCutsceneChoices(CutscenePlayer player, DialogueChoice[] options)
+    {
+        return cutscene == player && choiceList == null && ShowStandaloneChoices(options);
+    }
+
+    internal void EndCutscene(CutscenePlayer player)
+    {
+        if (cutscene != player)
+            return;
+
+        CloseDialogue();
+        cutscene = null;
+    }
+
+    private bool ShowStandaloneChoices(DialogueChoice[] options)
+    {
         choices = GetChoices(options);
         if (choices == null)
-            return;
+            return false;
 
         standaloneChoices = true;
         openedFrame = Time.frameCount;
         ShowChoices();
+        return true;
     }
 
     private bool CanStart()
@@ -114,7 +145,7 @@ public class DialogueBox : MonoBehaviour
 
     private void Update()
     {
-        if (!IsActive || Time.timeScale == 0f)
+        if ((lines == null && choices == null) || Time.timeScale == 0f)
             return;
 
         if (choiceList != null)
@@ -295,6 +326,23 @@ public class DialogueBox : MonoBehaviour
             hasScene = false;
         }
 
+        if (cutscene != null && (hasScene || HasFollowUp(choice)))
+        {
+            HideChoices();
+            cutscene.FadeOut(() => CompleteChoice(choice, hasScene));
+            return;
+        }
+
+        CompleteChoice(choice, hasScene);
+    }
+
+    private static bool HasFollowUp(DialogueChoice choice)
+    {
+        return choice.FollowUp != null && choice.FollowUp.Length > 0;
+    }
+
+    private void CompleteChoice(DialogueChoice choice, bool hasScene)
+    {
         if (hasScene)
         {
             CloseDialogue();
@@ -302,7 +350,7 @@ public class DialogueBox : MonoBehaviour
                 GameManager.instance.SaveGame(choice.SceneName);
             SceneManager.LoadScene(choice.SceneName);
         }
-        else if (choice.FollowUp != null && choice.FollowUp.Length > 0)
+        else if (HasFollowUp(choice))
         {
             HideChoices();
             OpenDialogue(choice.FollowUp);
@@ -331,7 +379,10 @@ public class DialogueBox : MonoBehaviour
 
     private void OnDisable()
     {
-        CloseDialogue();
+        if (cutscene != null)
+            cutscene.Stop();
+        else
+            CloseDialogue();
     }
 
     private void CloseDialogue()
