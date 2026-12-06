@@ -222,7 +222,7 @@ public class DialogueBox : MonoBehaviour
         choiceList.offsetMax = Vector2.zero;
         int count = Mathf.Min(choices.Length, ChoicesPerPage);
         choiceLabels = new TMP_Text[count];
-        selectedChoice = 0;
+        selectedChoice = standaloneChoices ? -1 : 0;
         openedFrame = Time.frameCount;
 
         if (!standaloneChoices)
@@ -304,6 +304,17 @@ public class DialogueBox : MonoBehaviour
 
     private void UpdateChoices()
     {
+        Mouse mouse = Mouse.current;
+        if (standaloneChoices && mouse != null && (selectedChoice < 0 || mouse.delta.ReadValue() != Vector2.zero))
+        {
+            int hovered = GetHoveredChoice(mouse.position.ReadValue());
+            if (hovered != selectedChoice)
+            {
+                selectedChoice = hovered;
+                RefreshChoices();
+            }
+        }
+
         Keyboard keyboard = Keyboard.current;
         if (keyboard != null)
         {
@@ -318,8 +329,20 @@ public class DialogueBox : MonoBehaviour
             }
         }
 
-        if (interact.WasPressedThisFrame())
+        if (interact.WasPressedThisFrame() && selectedChoice >= 0)
             ConfirmChoice();
+    }
+
+    private int GetHoveredChoice(Vector2 mousePosition)
+    {
+        for (int i = 0; i < choiceLabels.Length; i++)
+        {
+            RectTransform row = (RectTransform)choiceLabels[i].transform.parent;
+            if (row.gameObject.activeSelf && RectTransformUtility.RectangleContainsScreenPoint(row, mousePosition))
+                return i;
+        }
+
+        return -1;
     }
 
     private void ClickChoice(int slot)
