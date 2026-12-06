@@ -13,6 +13,6 @@ MonoBehaviour:
   m_Name: Onigiri
   m_EditorClassIdentifier: Assembly-CSharp::Food
   _foodName: Onigiri
-  _icon: {fileID: 0}
+  _icon: {fileID: -3033264928601027934, guid: 0041c11f9cae4923b7973225b00af9e8, type: 3}
   _worldSprite: {fileID: -3033264928601027934, guid: 0041c11f9cae4923b7973225b00af9e8, type: 3}
   _fillValue: 25
