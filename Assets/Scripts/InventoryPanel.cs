@@ -1,4 +1,5 @@
 using System.Collections;
+using TMPro;
 using UnityEngine;
 using UnityEngine.UI;
 
@@ -24,9 +25,11 @@ public class InventoryPanel : MonoBehaviour
     [Tooltip("How long the flash lasts, in seconds")]
     [SerializeField] private float _flashTime = 0.20f;
 
-    [Header("Bag full")]
-    [Tooltip("The box that says the bag is full")]
+    [Header("Messages")]
+    [Tooltip("The box that says the bag is full or the hero is not hungry")]
     [SerializeField] private GameObject _fullMessage;
+    [Tooltip("The text inside the message box")]
+    [SerializeField] private TMP_Text _messageText;
     [Tooltip("How long the message stays, in seconds")]
     [SerializeField] private float _messageTime = 1.5f;
 
@@ -50,6 +53,7 @@ public class InventoryPanel : MonoBehaviour
         _bag.OnChanged += Redraw;
         _bag.OnEaten += FlashEatenSlot;
         _bag.OnFull += ShowFullMessage;
+        _bag.OnNotHungry += ShowNotHungry;
     }
 
     private void OnDisable()
@@ -57,6 +61,7 @@ public class InventoryPanel : MonoBehaviour
         _bag.OnChanged -= Redraw;
         _bag.OnEaten -= FlashEatenSlot;
         _bag.OnFull -= ShowFullMessage;
+        _bag.OnNotHungry -= ShowNotHungry;
     }
 
     private void Start()
@@ -115,6 +120,17 @@ public class InventoryPanel : MonoBehaviour
 
     private void ShowFullMessage()
     {
+        ShowMessage("My bag is full");
+    }
+
+    private void ShowNotHungry()
+    {
+        ShowMessage("I'm not hungry");
+    }
+
+    private void ShowMessage(string text)
+    {
+        _messageText.text = text;
         if (_messageRoutine != null) StopCoroutine(_messageRoutine);
         _messageRoutine = StartCoroutine(ShowMessageForAWhile());
     }

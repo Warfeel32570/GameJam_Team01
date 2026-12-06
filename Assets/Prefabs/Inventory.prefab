@@ -728,6 +728,7 @@ MonoBehaviour:
   _highlight: {fileID: 8419281156036700606, guid: c6f8c853f0eb4184bb57bb0fd941a6fb, type: 3}
   _flashTime: 0.15
   _fullMessage: {fileID: 5713153960786835547}
+  _messageText: {fileID: 3954739446331118030}
   _messageTime: 1.5
 --- !u!1 &3317383820255893769
 GameObject:
