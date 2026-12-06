@@ -10,7 +10,7 @@ public class SnackGift : MonoBehaviour
     [Header("Talk")]
     [Tooltip("What the character says before the snack is given")]
     [SerializeField] private DialogueLine[] _lines;
-    [Tooltip("A and B buttons shown after the talk, before the snack is given")]
+    [Tooltip("A and B options shown inside the dialogue box on the last line")]
     [SerializeField] private DialogueChoice[] _choices;
 
     private Interactable _interactable;
@@ -47,21 +47,13 @@ public class SnackGift : MonoBehaviour
             return;
         }
 
-        _dialogueBox.StartDialogue(_lines);
+        _dialogueBox.StartDialogue(_lines, _choices);
         StartCoroutine(GiveAfterTalk());
     }
 
     private IEnumerator GiveAfterTalk()
     {
         while (_dialogueBox.IsActive) yield return null;
-
-        if (_choices.Length > 0)
-        {
-            yield return null;
-            _dialogueBox.StartStandaloneChoices(_choices);
-            while (_dialogueBox.IsActive) yield return null;
-        }
-
         Give();
     }
 
