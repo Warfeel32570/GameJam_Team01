@@ -334,6 +334,10 @@ PrefabInstance:
       propertyPath: frames.Array.data[1].choices.Array.data[1].routeFlag
       value: 2
       objectReference: {fileID: 0}
+    - target: {fileID: 301393395708961818, guid: eebac9298ce038f43a415391181f3cbc, type: 3}
+      propertyPath: frames.Array.data[1].choices.Array.data[1].sceneName
+      value: Office
+      objectReference: {fileID: 0}
     - target: {fileID: 1923651297418057633, guid: eebac9298ce038f43a415391181f3cbc, type: 3}
       propertyPath: m_Name
       value: CutscenePlayer

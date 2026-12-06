@@ -76,9 +76,12 @@ public class CutsceneTrigger : MonoBehaviour
         while (_dialogueBox.IsActive) yield return null;
         yield return null;
 
-        cutscene.Play();
-        yield return null;
-        while (cutscene.IsPlaying) yield return null;
+        if (cutscene != null)
+        {
+            cutscene.Play();
+            yield return null;
+            while (cutscene.IsPlaying) yield return null;
+        }
 
         if (game != null)
         {

@@ -26,6 +26,12 @@ public class GameManager : MonoBehaviour
 
     public void SaveGame(string nextSceneName)
     {
+        if (nextSceneName == "MainMenu")
+        {
+            ClearSave();
+            return;
+        }
+
         PlayerPrefs.SetInt("Shower", tookShower ? 1 : 0);
         PlayerPrefs.SetInt("Forest", cameThroughForest ? 1 : 0);
         PlayerPrefs.SetInt("Mirror", cameThroughMirror ? 1 : 0);
