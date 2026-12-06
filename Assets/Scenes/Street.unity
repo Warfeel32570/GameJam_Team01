@@ -384,7 +384,7 @@ PrefabInstance:
     m_Modifications:
     - target: {fileID: 1291121013149556056, guid: 34e1272f5d4ef9342806848378838a5d, type: 3}
       propertyPath: m_LocalPosition.x
-      value: 10
+      value: 10.5
       objectReference: {fileID: 0}
     - target: {fileID: 1291121013149556056, guid: 34e1272f5d4ef9342806848378838a5d, type: 3}
       propertyPath: m_LocalPosition.y
@@ -430,6 +430,10 @@ PrefabInstance:
       propertyPath: m_Name
       value: CameraBounds
       objectReference: {fileID: 0}
+    - target: {fileID: 2536512801336837465, guid: 34e1272f5d4ef9342806848378838a5d, type: 3}
+      propertyPath: m_Size.x
+      value: 21
+      objectReference: {fileID: 0}
     m_RemovedComponents: []
     m_RemovedGameObjects: []
     m_AddedGameObjects: []
@@ -462,7 +466,7 @@ PrefabInstance:
       objectReference: {fileID: 0}
     - target: {fileID: 7081358721423459053, guid: 70b46d7d99103fa4994d86d5fd16680a, type: 3}
       propertyPath: m_LocalPosition.x
-      value: 10
+      value: 10.5
       objectReference: {fileID: 0}
     - target: {fileID: 7081358721423459053, guid: 70b46d7d99103fa4994d86d5fd16680a, type: 3}
       propertyPath: m_LocalPosition.y
@@ -470,7 +474,7 @@ PrefabInstance:
       objectReference: {fileID: 0}
     - target: {fileID: 7081358721423459053, guid: 70b46d7d99103fa4994d86d5fd16680a, type: 3}
       propertyPath: m_LocalPosition.z
-      value: -10
+      value: 0
       objectReference: {fileID: 0}
     - target: {fileID: 7081358721423459053, guid: 70b46d7d99103fa4994d86d5fd16680a, type: 3}
       propertyPath: m_LocalRotation.w
@@ -499,10 +503,6 @@ PrefabInstance:
     - target: {fileID: 7081358721423459053, guid: 70b46d7d99103fa4994d86d5fd16680a, type: 3}
       propertyPath: m_LocalEulerAnglesHint.z
       value: 0
-      objectReference: {fileID: 0}
-    - target: {fileID: 7635368990605961309, guid: 70b46d7d99103fa4994d86d5fd16680a, type: 3}
-      propertyPath: m_LocalPosition.y
-      value: 11.375
       objectReference: {fileID: 0}
     m_RemovedComponents: []
     m_RemovedGameObjects: []

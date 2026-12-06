@@ -11516,7 +11516,7 @@ PrefabInstance:
       objectReference: {fileID: 0}
     - target: {fileID: 7081358721423459053, guid: 70b46d7d99103fa4994d86d5fd16680a, type: 3}
       propertyPath: m_LocalPosition.z
-      value: -10
+      value: 0
       objectReference: {fileID: 0}
     - target: {fileID: 7081358721423459053, guid: 70b46d7d99103fa4994d86d5fd16680a, type: 3}
       propertyPath: m_LocalRotation.w
@@ -11565,7 +11565,7 @@ PrefabInstance:
       objectReference: {fileID: 0}
     - target: {fileID: 1291121013149556056, guid: 34e1272f5d4ef9342806848378838a5d, type: 3}
       propertyPath: m_LocalPosition.y
-      value: 5.625
+      value: 19.625
       objectReference: {fileID: 0}
     - target: {fileID: 1291121013149556056, guid: 34e1272f5d4ef9342806848378838a5d, type: 3}
       propertyPath: m_LocalPosition.z
@@ -11601,7 +11601,15 @@ PrefabInstance:
       objectReference: {fileID: 0}
     - target: {fileID: 9136521610328036184, guid: 34e1272f5d4ef9342806848378838a5d, type: 3}
       propertyPath: m_Name
-      value: Las1Bounds
+      value: Forest CameraBounds
+      objectReference: {fileID: 0}
+    - target: {fileID: 2536512801336837465, guid: 34e1272f5d4ef9342806848378838a5d, type: 3}
+      propertyPath: m_Size.x
+      value: 20.0625
+      objectReference: {fileID: 0}
+    - target: {fileID: 2536512801336837465, guid: 34e1272f5d4ef9342806848378838a5d, type: 3}
+      propertyPath: m_Size.y
+      value: 39.25
       objectReference: {fileID: 0}
     m_RemovedComponents: []
     m_RemovedGameObjects: []
