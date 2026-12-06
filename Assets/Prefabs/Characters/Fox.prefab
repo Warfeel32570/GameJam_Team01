@@ -14,6 +14,7 @@ GameObject:
   - component: {fileID: 1180055287070919830}
   - component: {fileID: 6909067074600078213}
   - component: {fileID: 1522776840397854969}
+  - component: {fileID: 3561237421421616065}
   m_Layer: 0
   m_Name: Fox
   m_TagString: Untagged
@@ -205,8 +206,24 @@ MonoBehaviour:
   m_EditorClassIdentifier: Assembly-CSharp::NpcTalk
   _lines:
   - speakerName: Fox
-    portrait: {fileID: 0}
+    portrait: {fileID: 21300000, guid: fd2a42ee18f5bd04daf6111882d26e98, type: 3}
     text: Nice weather for a walk. Nothing strange about it.
+--- !u!114 &3561237421421616065
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 7664877350934181735}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: 90c22af936579464d9255cad0d961b80, type: 3}
+  m_Name: 
+  m_EditorClassIdentifier: Assembly-CSharp::SpriteLoop
+  _frames:
+  - {fileID: 21300000, guid: b4c4e7242db42784cb7373863e72c02b, type: 3}
+  - {fileID: 21300000, guid: 4b4ec28ca3be1da48aa294de22c92a58, type: 3}
+  _frameTime: 0.6
 --- !u!1001 &52087421206728620
 PrefabInstance:
   m_ObjectHideFlags: 0
