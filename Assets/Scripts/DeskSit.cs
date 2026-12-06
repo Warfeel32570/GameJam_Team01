@@ -46,5 +46,6 @@ public class DeskSit : MonoBehaviour
 
         _interactable.ShowPrompt(false);
         IsSitting = true;
+        SoundManager.PlayYawn();
     }
 }

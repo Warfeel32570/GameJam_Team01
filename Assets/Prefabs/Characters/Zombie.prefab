@@ -206,7 +206,7 @@ MonoBehaviour:
   _lines:
   - speakerName: Worker
     portrait: {fileID: 5462193372699421929, guid: 82591bde5c9110c4389e96b27c62726c, type: 3}
-    text: Uuurgh. Deadline.
+    text: "THis JoB ReaLLY tooK My wHOle Life..."
 --- !u!1001 &2007450728049896232
 PrefabInstance:
   m_ObjectHideFlags: 0

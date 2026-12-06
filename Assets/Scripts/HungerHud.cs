@@ -23,6 +23,7 @@ public class HungerHud : MonoBehaviour
 
     private HungerBar _hunger;
     private Vector2 _iconStart;
+    private bool _isLow;
 
     private void Start()
     {
@@ -37,12 +38,16 @@ public class HungerHud : MonoBehaviour
 
         if (amount < _lowLevel)
         {
+            if (!_isLow) SoundManager.PlayHungry();
+            _isLow = true;
+
             _fill.enabled = Mathf.Repeat(Time.time * _blinkSpeed, 1f) < 0.5f;
             var side = Mathf.Sin(Time.time * _shakeSpeed) > 0f ? 1f : -1f;
             _icon.anchoredPosition = _iconStart + new Vector2(side * _shakeSize, 0f);
             return;
         }
 
+        _isLow = false;
         _fill.enabled = true;
         _icon.anchoredPosition = _iconStart;
     }

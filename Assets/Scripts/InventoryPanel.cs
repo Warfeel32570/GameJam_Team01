@@ -74,7 +74,14 @@ public class InventoryPanel : MonoBehaviour
     private void Update()
     {
         if (Input.GetKeyDown(KeyCode.I) && (_isOpen || dialogueBox == null || !dialogueBox.IsActive))
+        {
             _isOpen = !_isOpen;
+
+            if (_isOpen)
+                SoundManager.PlayBagOpen();
+            else
+                SoundManager.PlayBagClose();
+        }
 
         var targetY = _isOpen ? _openY : _closedY;
         var position = _rect.anchoredPosition;

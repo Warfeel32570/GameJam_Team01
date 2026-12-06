@@ -13,6 +13,12 @@ public class SnackGift : MonoBehaviour
     [Tooltip("A and B options shown inside the dialogue box on the last line")]
     [SerializeField] private DialogueChoice[] _choices;
 
+    [Header("Arrival")]
+    [Tooltip("Hidden object that shows up during the talk")]
+    [SerializeField] private GameObject _arrival;
+    [Tooltip("Index of the line on which the arrival shows up")]
+    [SerializeField, Min(0)] private int _arrivalLine;
+
     private Interactable _interactable;
     private Bag _bag;
     private DialogueBox _dialogueBox;
@@ -53,7 +59,15 @@ public class SnackGift : MonoBehaviour
 
     private IEnumerator GiveAfterTalk()
     {
-        while (_dialogueBox.IsActive) yield return null;
+        while (_dialogueBox.IsActive)
+        {
+            if (_arrival != null && !_arrival.activeSelf && _dialogueBox.IsShowing(_lines, _arrivalLine))
+                _arrival.SetActive(true);
+            yield return null;
+        }
+
+        if (_arrival != null)
+            _arrival.SetActive(true);
         Give();
     }
 
@@ -63,6 +77,7 @@ public class SnackGift : MonoBehaviour
         if (!_bag.TryAdd(_food)) return;
 
         _isGiven = true;
+        SoundManager.PlayGift();
         Debug.Log("[SnackGift] " + name + " gave " + _food.FoodName);
     }
 }

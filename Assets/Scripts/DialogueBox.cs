@@ -55,6 +55,8 @@ public class DialogueBox : MonoBehaviour
     public bool ClosedThisFrame => closedFrame == Time.frameCount;
     internal bool HasCutsceneChoices => cutscene != null && choiceList != null;
 
+    public bool IsShowing(DialogueLine[] dialogue, int index) => lines == dialogue && lineIndex >= index;
+
     private void Awake()
     {
         interact = InputSystem.actions.FindAction("Player/Interact", true);
@@ -361,6 +363,7 @@ public class DialogueBox : MonoBehaviour
 
     private void ConfirmChoice()
     {
+        SoundManager.PlayChoice();
         DialogueChoice choice = choices[selectedChoice];
         choice.ApplyRouteFlag();
 

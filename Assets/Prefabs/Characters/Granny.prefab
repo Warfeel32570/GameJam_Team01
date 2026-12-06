@@ -205,10 +205,60 @@ MonoBehaviour:
   m_EditorClassIdentifier: Assembly-CSharp::SnackGift
   _food: {fileID: 11400000, guid: 3ea65458b9cfe7544a19f6bb94bdd105, type: 2}
   _lines:
+  - speakerName: You
+    portrait: {fileID: 0}
+    text: "Good afternoon Ma'am, have you noticed there are loads of rats around us?"
   - speakerName: Granny
     portrait: {fileID: 21300000, guid: 291e066815701924aa13750392849bf1, type: 3}
-    text: You look hungry, dear. Take this.
+    text: "Yes! They are waiting for Zygmund."
+  - speakerName: You
+    portrait: {fileID: 0}
+    text: ".. I'm sorry, I haven't heard about him, who is he?"
+  - speakerName: Granny
+    portrait: {fileID: 21300000, guid: 291e066815701924aa13750392849bf1, type: 3}
+    text: "He's a rat."
+  - speakerName: You
+    portrait: {fileID: 0}
+    text: ".. .. .. .."
+  - speakerName: Granny
+    portrait: {fileID: 21300000, guid: 291e066815701924aa13750392849bf1, type: 3}
+    text: "One of the nicest I've ever met. He always greets me on the staircase."
+  - speakerName: Granny
+    portrait: {fileID: 21300000, guid: 291e066815701924aa13750392849bf1, type: 3}
+    text: "Speak of the devil!"
+  - speakerName: Zygmund
+    portrait: {fileID: 21300000, guid: 3c352857e51b48347b792ab64a74f153, type: 3}
+    text: "Hi Granny!"
+  - speakerName: Granny
+    portrait: {fileID: 21300000, guid: 291e066815701924aa13750392849bf1, type: 3}
+    text: "Hello little one. How are you? Are you eating well?"
+  - speakerName: Zygmund
+    portrait: {fileID: 21300000, guid: 3c352857e51b48347b792ab64a74f153, type: 3}
+    text: "Yes Granny. Your food is amazing as always. And how is your health? I've heard you've been sick for the past few days."
+  - speakerName: Granny
+    portrait: {fileID: 21300000, guid: 291e066815701924aa13750392849bf1, type: 3}
+    text: "A mere sickness is no challenge for me. I'm a Slavic lady."
+  - speakerName: Granny
+    portrait: {fileID: 21300000, guid: 291e066815701924aa13750392849bf1, type: 3}
+    text: "We Slavic ladies are strong. Strong like a bear."
+  - speakerName: Granny
+    portrait: {fileID: 21300000, guid: 291e066815701924aa13750392849bf1, type: 3}
+    text: "The only thing that can make me meet Jesus is the Lord Himself."
+  - speakerName: Zygmund
+    portrait: {fileID: 21300000, guid: 3c352857e51b48347b792ab64a74f153, type: 3}
+    text: "Good to hear your optimism."
+  - speakerName: Zygmund
+    portrait: {fileID: 21300000, guid: 3c352857e51b48347b792ab64a74f153, type: 3}
+    text: "Sorry for cutting the conversation short, but we really need to go, we're already late. I'm talking about you too, Human."
+  - speakerName: Granny
+    portrait: {fileID: 21300000, guid: 291e066815701924aa13750392849bf1, type: 3}
+    text: "WAIT!"
+  - speakerName: Granny
+    portrait: {fileID: 21300000, guid: 291e066815701924aa13750392849bf1, type: 3}
+    text: "Before you go, take this."
   _choices: []
+  _arrival: {fileID: 0}
+  _arrivalLine: 6
 --- !u!1001 &5455928489733771627
 PrefabInstance:
   m_ObjectHideFlags: 0

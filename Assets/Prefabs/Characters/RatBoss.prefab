@@ -206,7 +206,13 @@ MonoBehaviour:
   _lines:
   - speakerName: Daniil
     portrait: {fileID: 0}
-    text: Squeak. You are late. Squeak.
+    text: "You are once again late. What's your excuse this time?"
+  - speakerName: You
+    portrait: {fileID: 0}
+    text: "What if I gave you a piece of cheese and we forgot about me being late?"
+  - speakerName: Daniil
+    portrait: {fileID: 0}
+    text: "I'd take that deal. It's a very good deal."
 --- !u!1001 &5571540946735727047
 PrefabInstance:
   m_ObjectHideFlags: 0

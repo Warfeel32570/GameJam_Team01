@@ -206,9 +206,25 @@ MonoBehaviour:
   m_Name: 
   m_EditorClassIdentifier: Assembly-CSharp::NpcTalk
   _lines:
+  - speakerName: You
+    portrait: {fileID: 0}
+    text: "Damn, it rains so much that my clothes are completely drenched. I hate it."
   - speakerName: Eugenia
     portrait: {fileID: 21300000, guid: 30d36b685840e7543a9a5fd3b7edd44f, type: 3}
-    text: The bus is late too. Everyone is late today.
+    text: "I hate wet clothes too. That's why I have an easy solution."
+  - speakerName: Eugenia
+    portrait: {fileID: 21300000, guid: 30d36b685840e7543a9a5fd3b7edd44f, type: 3}
+    text: "No clothes = no wet clothes! THAT'S WHY I'M NAKED BABYYYYY"
+  _nakedLines:
+  - speakerName: You
+    portrait: {fileID: 0}
+    text: "H-H-Hi, do you, by any chance, have some spare clothes?"
+  - speakerName: Eugenia
+    portrait: {fileID: 21300000, guid: 30d36b685840e7543a9a5fd3b7edd44f, type: 3}
+    text: "Dude. Only one of us has clothes on..."
+  - speakerName: Eugenia
+    portrait: {fileID: 21300000, guid: 30d36b685840e7543a9a5fd3b7edd44f, type: 3}
+    text: "AND IT AIN'T ME BABYYYYY"
 --- !u!114 &1159646511519063954
 MonoBehaviour:
   m_ObjectHideFlags: 0
