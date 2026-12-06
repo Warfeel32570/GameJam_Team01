@@ -29,6 +29,9 @@ public class DialogueBox : MonoBehaviour
     [SerializeField] private Image choiceTemplate;
     [SerializeField] private Color choiceColor = new Color(0.09f, 0.12f, 0.18f);
     [SerializeField] private Color selectedChoiceColor = new Color(0.23f, 0.34f, 0.52f);
+    [SerializeField] private Sprite cutsceneButton;
+    [SerializeField] private Sprite selectedCutsceneButton;
+    [SerializeField] private GameObject continueArrow;
 
     private InputAction interact;
     private DialogueLine[] lines;
@@ -145,8 +148,12 @@ public class DialogueBox : MonoBehaviour
 
     private void Update()
     {
+        SoundManager.SetTalking(lines != null && Time.timeScale > 0f && dialogueText.maxVisibleCharacters < characterCount);
+
         if ((lines == null && choices == null) || Time.timeScale == 0f)
             return;
+
+        continueArrow.SetActive(lines != null && choiceList == null && dialogueText.maxVisibleCharacters >= characterCount);
 
         if (choiceList != null)
         {
@@ -155,7 +162,8 @@ public class DialogueBox : MonoBehaviour
             return;
         }
 
-        if (Time.frameCount != openedFrame && interact.WasPressedThisFrame())
+        bool clicked = Mouse.current != null && Mouse.current.leftButton.wasPressedThisFrame;
+        if (Time.frameCount != openedFrame && (interact.WasPressedThisFrame() || clicked))
         {
             if (dialogueText.maxVisibleCharacters < characterCount)
             {
@@ -192,6 +200,7 @@ public class DialogueBox : MonoBehaviour
         portrait.enabled = line.Portrait != null;
         dialogueText.text = line.Text;
         dialogueText.maxVisibleCharacters = 0;
+        continueArrow.SetActive(false);
         dialogueText.ForceMeshUpdate();
         characterCount = dialogueText.textInfo.characterCount;
         visibleCharacters = 0f;
@@ -213,12 +222,12 @@ public class DialogueBox : MonoBehaviour
         choiceList.offsetMax = Vector2.zero;
         int count = Mathf.Min(choices.Length, ChoicesPerPage);
         choiceLabels = new TMP_Text[count];
-        selectedChoice = 0;
+        selectedChoice = standaloneChoices ? -1 : 0;
         openedFrame = Time.frameCount;
 
         if (!standaloneChoices)
         {
-            float extraHeight = 22f * count;
+            float extraHeight = 18f * count;
             panelRect.sizeDelta = panelSize + Vector2.up * extraHeight;
             panelRect.anchoredPosition = panelPosition + Vector2.up * (extraHeight / 2f);
             portrait.rectTransform.anchoredPosition = portraitPosition + Vector2.up * extraHeight;
@@ -238,20 +247,20 @@ public class DialogueBox : MonoBehaviour
 
         if (standaloneChoices)
         {
-            float left = index % 2 == 0 ? 0.10f : 0.53f;
-            float top = 21f * Mathf.CeilToInt(count / 2f) - 42f * (index / 2);
-            row.anchorMin = new Vector2(left, 0.5f);
-            row.anchorMax = new Vector2(left + 0.37f, 0.5f);
-            row.offsetMin = new Vector2(0, top - 36f);
-            row.offsetMax = new Vector2(0, top);
+            float left = index % 2 == 0 ? -180f : 20f;
+            float top = 22f * Mathf.CeilToInt(count / 2f) - 44f * (index / 2);
+            row.anchorMin = new Vector2(0.5f, 0.15f);
+            row.anchorMax = new Vector2(0.5f, 0.15f);
+            row.offsetMin = new Vector2(left, top - 40f);
+            row.offsetMax = new Vector2(left + 160f, top);
         }
         else
         {
-            float bottom = 8f + 22f * (count - index - 1);
+            float bottom = 8f + 18f * (count - index - 1);
             row.anchorMin = new Vector2(0, 0);
-            row.anchorMax = new Vector2(1, 0);
-            row.offsetMin = new Vector2(102f, bottom);
-            row.offsetMax = new Vector2(-12f, bottom + 20f);
+            row.anchorMax = new Vector2(0, 0);
+            row.offsetMin = new Vector2(12f, bottom);
+            row.offsetMax = new Vector2(252f, bottom + 16f);
         }
 
         int slot = index;
@@ -259,6 +268,11 @@ public class DialogueBox : MonoBehaviour
 
         TMP_Text label = background.GetComponentInChildren<TMP_Text>(true);
         label.alignment = standaloneChoices ? TextAlignmentOptions.Center : TextAlignmentOptions.MidlineLeft;
+        if (standaloneChoices)
+        {
+            label.rectTransform.offsetMin = new Vector2(8f, 0);
+            label.rectTransform.offsetMax = new Vector2(-8f, 0);
+        }
         return label;
     }
 
@@ -275,13 +289,32 @@ public class DialogueBox : MonoBehaviour
                 continue;
 
             bool selected = index == selectedChoice;
-            label.text = selected ? "> " + choices[index].Text : choices[index].Text;
-            background.color = selected ? selectedChoiceColor : choiceColor;
+            label.text = choices[index].Text;
+            if (standaloneChoices)
+            {
+                background.sprite = selected ? selectedCutsceneButton : cutsceneButton;
+                background.color = Color.white;
+            }
+            else
+            {
+                background.color = selected ? selectedChoiceColor : choiceColor;
+            }
         }
     }
 
     private void UpdateChoices()
     {
+        Mouse mouse = Mouse.current;
+        if (standaloneChoices && mouse != null && (selectedChoice < 0 || mouse.delta.ReadValue() != Vector2.zero))
+        {
+            int hovered = GetHoveredChoice(mouse.position.ReadValue());
+            if (hovered != selectedChoice)
+            {
+                selectedChoice = hovered;
+                RefreshChoices();
+            }
+        }
+
         Keyboard keyboard = Keyboard.current;
         if (keyboard != null)
         {
@@ -296,8 +329,20 @@ public class DialogueBox : MonoBehaviour
             }
         }
 
-        if (interact.WasPressedThisFrame())
+        if (interact.WasPressedThisFrame() && selectedChoice >= 0)
             ConfirmChoice();
+    }
+
+    private int GetHoveredChoice(Vector2 mousePosition)
+    {
+        for (int i = 0; i < choiceLabels.Length; i++)
+        {
+            RectTransform row = (RectTransform)choiceLabels[i].transform.parent;
+            if (row.gameObject.activeSelf && RectTransformUtility.RectangleContainsScreenPoint(row, mousePosition))
+                return i;
+        }
+
+        return -1;
     }
 
     private void ClickChoice(int slot)
@@ -379,6 +424,8 @@ public class DialogueBox : MonoBehaviour
 
     private void OnDisable()
     {
+        SoundManager.SetTalking(false);
+
         if (cutscene != null)
             cutscene.Stop();
         else

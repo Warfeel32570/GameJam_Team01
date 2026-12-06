@@ -14,6 +14,7 @@ public class Bag : MonoBehaviour
     public event Action OnChanged;
     public event Action OnFull;
     public event Action<Food, int> OnEaten;
+    public event Action OnNotHungry;
 
     public List<Food> Foods => _foods;
 
@@ -50,6 +51,12 @@ public class Bag : MonoBehaviour
     public void Eat(int index)
     {
         if (index >= _foods.Count) return;
+        if (_hunger.hunger >= _hunger.maxHunger)
+        {
+            SoundManager.PlayBagFull();
+            OnNotHungry?.Invoke();
+            return;
+        }
 
         var food = _foods[index];
         _foods.RemoveAt(index);

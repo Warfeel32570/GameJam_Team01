@@ -37,6 +37,8 @@ public class CutscenePlayer : MonoBehaviour
     private bool fadingOut;
     private Action afterFade;
 
+    public bool IsPlaying => frameIndex >= 0;
+
     private void Awake()
     {
         interact = InputSystem.actions.FindAction("Player/Interact", true);
@@ -83,7 +85,7 @@ public class CutscenePlayer : MonoBehaviour
 
         if (visibleCharacters < characterCount)
         {
-            if (Time.frameCount != readyFrame && interact.WasPressedThisFrame())
+            if (Time.frameCount != readyFrame && ContinuePressed())
                 visibleCharacters = characterCount;
             else
                 visibleCharacters = Mathf.Min(
@@ -103,10 +105,15 @@ public class CutscenePlayer : MonoBehaviour
             if (!dialogueBox.HasCutsceneChoices)
                 Advance();
         }
-        else if (Time.frameCount != readyFrame && interact.WasPressedThisFrame())
+        else if (Time.frameCount != readyFrame && ContinuePressed())
         {
             Advance();
         }
+    }
+
+    private bool ContinuePressed()
+    {
+        return interact.WasPressedThisFrame() || (Mouse.current != null && Mouse.current.leftButton.wasPressedThisFrame);
     }
 
     private void ShowFrame()

@@ -5,6 +5,8 @@ public class FoodPickup : MonoBehaviour
     [Header("Food")]
     [Tooltip("Which food this is")]
     [SerializeField] private Food _food;
+    [Tooltip("Shows the food lying in the world, gets the world sprite of the food")]
+    [SerializeField] private SpriteRenderer _sprite;
 
     private Interactable _interactable;
     private Bag _bag;
@@ -12,6 +14,19 @@ public class FoodPickup : MonoBehaviour
     private void Awake()
     {
         _interactable = GetComponent<Interactable>();
+        ShowFood();
+    }
+
+    private void OnValidate()
+    {
+        ShowFood();
+    }
+
+    private void ShowFood()
+    {
+        if (_food == null || _sprite == null || _food.WorldSprite == null) return;
+
+        _sprite.sprite = _food.WorldSprite;
     }
 
     private void Start()
