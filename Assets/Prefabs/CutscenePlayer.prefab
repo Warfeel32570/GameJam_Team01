@@ -430,7 +430,7 @@ MonoBehaviour:
   m_OnCullStateChanged:
     m_PersistentCalls:
       m_Calls: []
-  m_text: Press E
+  m_text: Press E or click
   m_isRightToLeft: 0
   m_fontAsset: {fileID: 11400000, guid: b213fe0f56d9c51479c69cfdd1a1c2d2, type: 2}
   m_sharedMaterial: {fileID: 835480428301625916, guid: b213fe0f56d9c51479c69cfdd1a1c2d2, type: 2}
