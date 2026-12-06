@@ -585,6 +585,7 @@ MonoBehaviour:
     flagValue: 1
     sceneName: 
     followUp: []
+  cutscene: {fileID: 2059691967}
 --- !u!4 &1243185546
 Transform:
   m_ObjectHideFlags: 0
@@ -662,6 +663,167 @@ Transform:
   m_Children: []
   m_Father: {fileID: 0}
   m_LocalEulerAnglesHint: {x: 0, y: 0, z: 0}
+--- !u!1001 &2059691966
+PrefabInstance:
+  m_ObjectHideFlags: 0
+  serializedVersion: 2
+  m_Modification:
+    serializedVersion: 3
+    m_TransformParent: {fileID: 0}
+    m_Modifications:
+    - target: {fileID: 301393395708961818, guid: eebac9298ce038f43a415391181f3cbc, type: 3}
+      propertyPath: dialogueBox
+      value:
+      objectReference: {fileID: 1143111243}
+    - target: {fileID: 301393395708961818, guid: eebac9298ce038f43a415391181f3cbc, type: 3}
+      propertyPath: frames.Array.size
+      value: 4
+      objectReference: {fileID: 0}
+    - target: {fileID: 301393395708961818, guid: eebac9298ce038f43a415391181f3cbc, type: 3}
+      propertyPath: frames.Array.data[0].text
+      value: Please don't eat my soil.
+      objectReference: {fileID: 0}
+    - target: {fileID: 301393395708961818, guid: eebac9298ce038f43a415391181f3cbc, type: 3}
+      propertyPath: frames.Array.data[1].text
+      value: God, he's so cute, I want to eat him.
+      objectReference: {fileID: 0}
+    - target: {fileID: 301393395708961818, guid: eebac9298ce038f43a415391181f3cbc, type: 3}
+      propertyPath: frames.Array.data[2].text
+      value: The moon is beautiful tonight. There must definitely be love between
+        us.
+      objectReference: {fileID: 0}
+    - target: {fileID: 301393395708961818, guid: eebac9298ce038f43a415391181f3cbc, type: 3}
+      propertyPath: frames.Array.data[3].text
+      value: Shrek:/
+      objectReference: {fileID: 0}
+    - target: {fileID: 301393395708961818, guid: eebac9298ce038f43a415391181f3cbc, type: 3}
+      propertyPath: frames.Array.data[0].image
+      value:
+      objectReference: {fileID: 2800000, guid: 17dc202d369ec7445860987e72eba112, type: 3}
+    - target: {fileID: 301393395708961818, guid: eebac9298ce038f43a415391181f3cbc, type: 3}
+      propertyPath: frames.Array.data[1].image
+      value:
+      objectReference: {fileID: 2800000, guid: e07f999fb96d525468d9352810926f0b, type: 3}
+    - target: {fileID: 301393395708961818, guid: eebac9298ce038f43a415391181f3cbc, type: 3}
+      propertyPath: frames.Array.data[2].image
+      value:
+      objectReference: {fileID: 2800000, guid: f504f49d652cf7547b4fd790bacacd6f, type: 3}
+    - target: {fileID: 301393395708961818, guid: eebac9298ce038f43a415391181f3cbc, type: 3}
+      propertyPath: frames.Array.data[3].image
+      value:
+      objectReference: {fileID: 2800000, guid: 320b8a85c1c0c4e4bae90b1fe4ffb7fc, type: 3}
+    - target: {fileID: 301393395708961818, guid: eebac9298ce038f43a415391181f3cbc, type: 3}
+      propertyPath: frames.Array.data[2].choices.Array.size
+      value: 2
+      objectReference: {fileID: 0}
+    - target: {fileID: 301393395708961818, guid: eebac9298ce038f43a415391181f3cbc, type: 3}
+      propertyPath: frames.Array.data[2].choices.Array.data[0].text
+      value: Follow the feeling
+      objectReference: {fileID: 0}
+    - target: {fileID: 301393395708961818, guid: eebac9298ce038f43a415391181f3cbc, type: 3}
+      propertyPath: frames.Array.data[2].choices.Array.data[1].text
+      value: Ignore it
+      objectReference: {fileID: 0}
+    - target: {fileID: 1923651297418057633, guid: eebac9298ce038f43a415391181f3cbc, type: 3}
+      propertyPath: m_Name
+      value: CutscenePlayer
+      objectReference: {fileID: 0}
+    - target: {fileID: 2466540309009442009, guid: eebac9298ce038f43a415391181f3cbc, type: 3}
+      propertyPath: m_Pivot.x
+      value: 0
+      objectReference: {fileID: 0}
+    - target: {fileID: 2466540309009442009, guid: eebac9298ce038f43a415391181f3cbc, type: 3}
+      propertyPath: m_Pivot.y
+      value: 0
+      objectReference: {fileID: 0}
+    - target: {fileID: 2466540309009442009, guid: eebac9298ce038f43a415391181f3cbc, type: 3}
+      propertyPath: m_AnchorMax.x
+      value: 0
+      objectReference: {fileID: 0}
+    - target: {fileID: 2466540309009442009, guid: eebac9298ce038f43a415391181f3cbc, type: 3}
+      propertyPath: m_AnchorMax.y
+      value: 0
+      objectReference: {fileID: 0}
+    - target: {fileID: 2466540309009442009, guid: eebac9298ce038f43a415391181f3cbc, type: 3}
+      propertyPath: m_AnchorMin.x
+      value: 0
+      objectReference: {fileID: 0}
+    - target: {fileID: 2466540309009442009, guid: eebac9298ce038f43a415391181f3cbc, type: 3}
+      propertyPath: m_AnchorMin.y
+      value: 0
+      objectReference: {fileID: 0}
+    - target: {fileID: 2466540309009442009, guid: eebac9298ce038f43a415391181f3cbc, type: 3}
+      propertyPath: m_SizeDelta.x
+      value: 0
+      objectReference: {fileID: 0}
+    - target: {fileID: 2466540309009442009, guid: eebac9298ce038f43a415391181f3cbc, type: 3}
+      propertyPath: m_SizeDelta.y
+      value: 0
+      objectReference: {fileID: 0}
+    - target: {fileID: 2466540309009442009, guid: eebac9298ce038f43a415391181f3cbc, type: 3}
+      propertyPath: m_LocalPosition.x
+      value: 0
+      objectReference: {fileID: 0}
+    - target: {fileID: 2466540309009442009, guid: eebac9298ce038f43a415391181f3cbc, type: 3}
+      propertyPath: m_LocalPosition.y
+      value: 0
+      objectReference: {fileID: 0}
+    - target: {fileID: 2466540309009442009, guid: eebac9298ce038f43a415391181f3cbc, type: 3}
+      propertyPath: m_LocalPosition.z
+      value: 0
+      objectReference: {fileID: 0}
+    - target: {fileID: 2466540309009442009, guid: eebac9298ce038f43a415391181f3cbc, type: 3}
+      propertyPath: m_LocalRotation.w
+      value: 1
+      objectReference: {fileID: 0}
+    - target: {fileID: 2466540309009442009, guid: eebac9298ce038f43a415391181f3cbc, type: 3}
+      propertyPath: m_LocalRotation.x
+      value: 0
+      objectReference: {fileID: 0}
+    - target: {fileID: 2466540309009442009, guid: eebac9298ce038f43a415391181f3cbc, type: 3}
+      propertyPath: m_LocalRotation.y
+      value: 0
+      objectReference: {fileID: 0}
+    - target: {fileID: 2466540309009442009, guid: eebac9298ce038f43a415391181f3cbc, type: 3}
+      propertyPath: m_LocalRotation.z
+      value: 0
+      objectReference: {fileID: 0}
+    - target: {fileID: 2466540309009442009, guid: eebac9298ce038f43a415391181f3cbc, type: 3}
+      propertyPath: m_AnchoredPosition.x
+      value: 0
+      objectReference: {fileID: 0}
+    - target: {fileID: 2466540309009442009, guid: eebac9298ce038f43a415391181f3cbc, type: 3}
+      propertyPath: m_AnchoredPosition.y
+      value: 0
+      objectReference: {fileID: 0}
+    - target: {fileID: 2466540309009442009, guid: eebac9298ce038f43a415391181f3cbc, type: 3}
+      propertyPath: m_LocalEulerAnglesHint.x
+      value: 0
+      objectReference: {fileID: 0}
+    - target: {fileID: 2466540309009442009, guid: eebac9298ce038f43a415391181f3cbc, type: 3}
+      propertyPath: m_LocalEulerAnglesHint.y
+      value: 0
+      objectReference: {fileID: 0}
+    - target: {fileID: 2466540309009442009, guid: eebac9298ce038f43a415391181f3cbc, type: 3}
+      propertyPath: m_LocalEulerAnglesHint.z
+      value: 0
+      objectReference: {fileID: 0}
+    m_RemovedComponents: []
+    m_RemovedGameObjects: []
+    m_AddedGameObjects: []
+    m_AddedComponents: []
+  m_SourcePrefab: {fileID: 100100000, guid: eebac9298ce038f43a415391181f3cbc, type: 3}
+--- !u!114 &2059691967 stripped
+MonoBehaviour:
+  m_CorrespondingSourceObject: {fileID: 301393395708961818, guid: eebac9298ce038f43a415391181f3cbc, type: 3}
+  m_PrefabInstance: {fileID: 2059691966}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 0}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: a2bf915f654c3bb41a98e3dc9bbf9395, type: 3}
+  m_Name:
+  m_EditorClassIdentifier: Assembly-CSharp::CutscenePlayer
 --- !u!1660057539 &9223372036854775807
 SceneRoots:
   m_ObjectHideFlags: 0
@@ -672,3 +834,4 @@ SceneRoots:
   - {fileID: 1243185546}
   - {fileID: 1243185547}
   - {fileID: 1243185550}
+  - {fileID: 2059691966}

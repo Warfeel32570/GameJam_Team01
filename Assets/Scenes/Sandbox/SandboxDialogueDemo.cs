@@ -10,6 +10,7 @@ public class SandboxDialogueDemo : MonoBehaviour
     [SerializeField] private DialogueChoice[] threeOptions;
     [SerializeField] private DialogueChoice[] fourOptions;
     [SerializeField] private DialogueChoice[] standaloneOptions;
+    [SerializeField] private CutscenePlayer cutscene;
 
     private void Update()
     {
@@ -26,5 +27,7 @@ public class SandboxDialogueDemo : MonoBehaviour
             dialogueBox.StartDialogue(choiceLines, fourOptions);
         else if (keyboard.kKey.wasPressedThisFrame)
             dialogueBox.StartStandaloneChoices(standaloneOptions);
+        else if (keyboard.lKey.wasPressedThisFrame && cutscene != null)
+            cutscene.Play();
     }
 }
