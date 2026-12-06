@@ -27,6 +27,12 @@ public class HeroLook : MonoBehaviour
         _frames = _front;
     }
 
+    public void LookUp()
+    {
+        _frames = _back;
+        _renderer.flipX = false;
+    }
+
     private void Update()
     {
         var input = _movement.moveInput;
