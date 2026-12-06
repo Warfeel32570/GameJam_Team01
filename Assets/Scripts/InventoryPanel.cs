@@ -1,5 +1,4 @@
 using System.Collections;
-using TMPro;
 using UnityEngine;
 using UnityEngine.UI;
 
@@ -10,8 +9,6 @@ public class InventoryPanel : MonoBehaviour
     [SerializeField] private Image[] _slots;
     [Tooltip("Snack icons of the 6 slots, left to right")]
     [SerializeField] private Image[] _icons;
-    [Tooltip("Snack names of the 6 slots, left to right")]
-    [SerializeField] private TMP_Text[] _names;
 
     [Header("Slide")]
     [Tooltip("Panel height above the bottom edge when open")]
@@ -22,10 +19,10 @@ public class InventoryPanel : MonoBehaviour
     [SerializeField] private float _slideSpeed = 400f;
 
     [Header("Eating")]
-    [Tooltip("Colour the slot flashes when its snack is eaten")]
-    [SerializeField] private Color _flashColor = new Color(1f, 0.95f, 0.6f);
+    [Tooltip("Slot picture under the mouse and for a moment when its snack is eaten")]
+    [SerializeField] private Sprite _highlight;
     [Tooltip("How long the flash lasts, in seconds")]
-    [SerializeField] private float _flashTime = 0.15f;
+    [SerializeField] private float _flashTime = 0.20f;
 
     [Header("Bag full")]
     [Tooltip("The box that says the bag is full")]
@@ -36,7 +33,8 @@ public class InventoryPanel : MonoBehaviour
     private RectTransform _rect;
     private Bag _bag;
     private bool _isOpen;
-    private Color _slotColor;
+    private Sprite _slotSprite;
+    private int _flashIndex = -1;
     private Coroutine _messageRoutine;
     private DialogueBox dialogueBox;
 
@@ -44,7 +42,7 @@ public class InventoryPanel : MonoBehaviour
     {
         _rect = GetComponent<RectTransform>();
         _bag = FindFirstObjectByType<Bag>();
-        _slotColor = _slots[0].color;
+        _slotSprite = _slots[0].sprite;
     }
 
     private void OnEnable()
@@ -77,6 +75,20 @@ public class InventoryPanel : MonoBehaviour
         var position = _rect.anchoredPosition;
         position.y = Mathf.MoveTowards(position.y, targetY, _slideSpeed * Time.deltaTime);
         _rect.anchoredPosition = position;
+
+        UpdateHighlight();
+    }
+
+    
+    //highlight when cursor is on slot
+    private void UpdateHighlight()
+    {
+        for (var i = 0; i < _slots.Length; i++)
+        {
+            var hasSnack = i < _bag.Foods.Count;
+            var isHovered = hasSnack && RectTransformUtility.RectangleContainsScreenPoint(_slots[i].rectTransform, Input.mousePosition);
+            _slots[i].sprite = isHovered || i == _flashIndex ? _highlight : _slotSprite;
+        }
     }
 
     private void Redraw()
@@ -84,8 +96,6 @@ public class InventoryPanel : MonoBehaviour
         for (var i = 0; i < _icons.Length; i++)
         {
             var hasSnack = i < _bag.Foods.Count;
-
-            _names[i].text = hasSnack ? _bag.Foods[i].FoodName : "";
             _icons[i].enabled = hasSnack && _bag.Foods[i].Icon != null;
             if (hasSnack) _icons[i].sprite = _bag.Foods[i].Icon;
         }
@@ -98,9 +108,9 @@ public class InventoryPanel : MonoBehaviour
 
     private IEnumerator FlashSlot(int index)
     {
-        _slots[index].color = _flashColor;
+        _flashIndex = index;
         yield return new WaitForSeconds(_flashTime);
-        _slots[index].color = _slotColor;
+        _flashIndex = -1;
     }
 
     private void ShowFullMessage()
